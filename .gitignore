@@ -2,7 +2,7 @@
 work/
 
 # runtime logs (docs/logs/ is for evidence and IS tracked)
-logs/
+/logs/
 *.log
 !docs/logs/*.log
 
