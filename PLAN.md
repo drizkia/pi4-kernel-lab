@@ -32,7 +32,7 @@ Stretch: a second patch (different subsystem), or the same fix carried to noble'
 - "How to compile the Ubuntu kernel" is a solved, 200-video topic. It proves you can follow a wiki.
 - "I found a bug Canonical hadn't fixed, reproduced it on hardware, wrote the SRU justification,
   survived review, and got it merged" is the job description. Nobody else's portfolio has it.
-- The backport is the *only* deliverable that survives after the channel dies. Optimise for it.
+- The backport is the _only_ deliverable that survives after the channel dies. Optimise for it.
 - AdSense is not a financial plan at this scale (see §11). The channel is a lead generator for the job.
 
 Rule for every episode: **the failure is the content.** Never stage one. Real dead ends, real
@@ -44,26 +44,26 @@ misreads of a stack trace, real review comments. Engineers can smell a fake with
 
 ### Bill of materials
 
-| Item | Notes |
-|---|---|
-| Pi 4B (2/4/8 GB) | 4 GB+ if you ever want the desktop image; server image is better here |
-| Official 5V/3A USB-C PSU | do not power from the laptop or a hub |
-| 2 × microSD (16 GB+) | one **stock, untouched** recovery card; one lab card |
-| FT232H breakout | must expose 3.3V I/O; check for a VCCIO jumper and set it to 3.3V |
-| 4 × dupont wires | short, and label them |
-| USB HID relay (~$8) **or** optocoupler + resistor | across the Pi's **RUN** pads for scripted reset |
-| Case/fan | the Pi will run for hours during builds; thermal throttling ruins timing tests |
+| Item                                              | Notes                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Pi 4B (2/4/8 GB)                                  | 4 GB+ if you ever want the desktop image; server image is better here          |
+| Official 5V/3A USB-C PSU                          | do not power from the laptop or a hub                                          |
+| 2 × microSD (16 GB+)                              | one **stock, untouched** recovery card; one lab card                           |
+| FT232H breakout                                   | must expose 3.3V I/O; check for a VCCIO jumper and set it to 3.3V              |
+| 4 × dupont wires                                  | short, and label them                                                          |
+| USB HID relay (~$8) **or** optocoupler + resistor | across the Pi's **RUN** pads for scripted reset                                |
+| Case/fan                                          | the Pi will run for hours during builds; thermal throttling ruins timing tests |
 
 Optional but genuinely useful: USB SSD boot (faster `dpkg -i`, fewer SD card deaths).
 
 ### Wiring (3.3V logic only — never RS-232 levels)
 
-| Pi 4 40-pin | Signal | FT232H |
-|---|---|---|
-| pin 6 | GND | GND |
-| pin 8 | GPIO14 / TXD | RXD |
-| pin 10 | GPIO15 / RXD | TXD |
-| — | 3V3 reference | VCCIO (3.3V), **not** VCC |
+| Pi 4 40-pin | Signal        | FT232H                    |
+| ----------- | ------------- | ------------------------- |
+| pin 6       | GND           | GND                       |
+| pin 8       | GPIO14 / TXD  | RXD                       |
+| pin 10      | GPIO15 / RXD  | TXD                       |
+| —           | 3V3 reference | VCCIO (3.3V), **not** VCC |
 
 Cross TX↔RX. Common ground is mandatory. 115200 8N1, no flow control.
 
@@ -84,7 +84,7 @@ that's an FT2232H (channel A = UART, channel B = MPSSE).
 
 `ubuntu-26.04-preinstalled-server-arm64+raspi.img.xz`.
 
-For kernel work the image is just a harness around the kernel — and the kernel is the *same*
+For kernel work the image is just a harness around the kernel — and the kernel is the _same_
 `linux-image-raspi` package either way. So pick the harness with the least between you and the kernel:
 
 - **Loop time.** Server reaches a login prompt in ~10 s; GNOME on a Pi 4 takes 30 s+ before you can
@@ -102,7 +102,7 @@ For kernel work the image is just a harness around the kernel — and the kernel
 - **SD wear and thermal.** Less writes, less idle CPU, no compositor keeping the SoC warm — fewer
   dead cards and less throttling noise in timing-sensitive tests.
 
-Switch to desktop only for an episode that is *about* vc4/DRM or a desktop-session bug. Since the
+Switch to desktop only for an episode that is _about_ vc4/DRM or a desktop-session bug. Since the
 kernel package is identical, that is an `apt install ubuntu-desktop` away, not a reflash.
 
 Check the boot EEPROM date first — 26.04 on a Pi 4 needs **≥ 2022-11-25**:
@@ -132,7 +132,7 @@ Use **26.04 "Resolute Raccoon"** (kernel 7.0.0-10xx-raspi), not 26.10 "Stonking 
 
 Counterpoint, for honesty: 26.10 is the newest kernel and the team is uploading there right now, so it
 is the shorter path if the goal were "get something into the current devel series fast." It is the
-worse *portfolio* base and the worse *SRU* story.
+worse _portfolio_ base and the worse _SRU_ story.
 
 Stretch goal after the first merge: carry the same fix to stonking as `[SRU][R/S]`. Multi-series SRU
 targeting is exactly what the team does, and it is a better flex than starting on 26.10.
@@ -159,7 +159,7 @@ That is the entire host list.
 - `gdb` — Arch builds it with `--enable-targets=all`, so the stock binary already speaks aarch64.
   There is no `gdb-multiarch` package on Arch (that split is Debian/Ubuntu's). Verify with
   `gdb --configuration | grep enable-targets`. `aarch64-linux-gnu-gdb` exists in `extra` (17.2) but is
-  a cross *userspace* debugger: older than stock gdb and redundant for kernel work.
+  a cross _userspace_ debugger: older than stock gdb and redundant for kernel work.
 - `dpkg` on the host is for `dpkg-deb -c` and `dpkg -x` on built packages. Never `dpkg -i` into
   Arch's `/` — that is the one genuinely unsafe thing.
 - `dtc` is for `dtc -I dtb -O dts` when a device-tree question comes up.
@@ -227,7 +227,7 @@ skipabi=true skipmodule=true fakeroot debian/rules binary
 
 ```bash
 cd ~/Data/pi4-kernel-lab/work
-git clone --filter=blob:none -b master-next \
+git clone -b master-next \
   https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux-raspi/+git/resolute
 ```
 
@@ -279,7 +279,6 @@ Full clones are multi-GB. `--depth=1` is fine for building; unshallow when you n
 its own git history and the builds are large — never commit it, never `git add -A` from the root
 without checking.
 
-
 Every `docs/NN-*.md` follows the same shape: **symptom → hypothesis → instrument → finding → fix →
 what I'd do differently.** That last heading is the one interviewers quote back at you.
 
@@ -321,16 +320,16 @@ One command, one verdict. Every later episode gets faster because of this.
 Cadence: two evenings to build + film, one to edit, publish every 10–14 days. 12–18 min each.
 Always cold-open on the failure, then the plan, then the work, then the lesson.
 
-| # | Title | Length | The moment that sells it |
-|---|---|---|---|
-| 1 | The lab: a Pi 4, a UART cable, and a plan | 8–10 | `uname -a` and "this is the kernel I have to beat" |
-| 2 | Reproducing Canonical's build byte-for-byte | 15 | your ABI string in `uname -a` on the Pi |
-| 3 | What actually boots: EEPROM → firmware → kernel | 12 | `readelf` proving the firmware can't load `vmlinuz` |
-| 4 | Seeing the first line of boot | 12 | serial log from the very first byte |
-| 5 | Reading an arm64 oops without guessing | 15 | PC/LR decoded to a source line |
-| 6 | Debugging a boot that prints nothing | 15 | `initcall_debug` narrowing 3000 calls to 1 |
-| 7 | A live kernel: ftrace and kgdb over one wire | 18 | breakpoint hit, backtrace on the laptop |
-| 8 | Getting a patch into Ubuntu (2 parts) | 20–25 | two Acked-by on the list |
+| #   | Title                                           | Length | The moment that sells it                            |
+| --- | ----------------------------------------------- | ------ | --------------------------------------------------- |
+| 1   | The lab: a Pi 4, a UART cable, and a plan       | 8–10   | `uname -a` and "this is the kernel I have to beat"  |
+| 2   | Reproducing Canonical's build byte-for-byte     | 15     | your ABI string in `uname -a` on the Pi             |
+| 3   | What actually boots: EEPROM → firmware → kernel | 12     | `readelf` proving the firmware can't load `vmlinuz` |
+| 4   | Seeing the first line of boot                   | 12     | serial log from the very first byte                 |
+| 5   | Reading an arm64 oops without guessing          | 15     | PC/LR decoded to a source line                      |
+| 6   | Debugging a boot that prints nothing            | 15     | `initcall_debug` narrowing 3000 calls to 1          |
+| 7   | A live kernel: ftrace and kgdb over one wire    | 18     | breakpoint hit, backtrace on the laptop             |
+| 8   | Getting a patch into Ubuntu (2 parts)           | 20–25  | two Acked-by on the list                            |
 
 ### Episode detail
 
@@ -346,7 +345,7 @@ Deliverable: `scripts/build.sh`, first boot log.
 
 **Ep 3 — Boot chain.** EEPROM → firmware → `config.txt` → bootloader → kernel + initramfs + DTB.
 Show `file`/`readelf -h` on `vmlinuz` (it's a compressed PE/EFI-stub image — the Pi firmware can't
-execute it directly), then show *your* image's actual path to the kernel. This is under-documented
+execute it directly), then show _your_ image's actual path to the kernel. This is under-documented
 and verifying it on camera is real value. Deliverable: `docs/02-boot-chain.md` + diagram.
 
 **Ep 4 — UART.** Wiring table, 3.3V warning, `enable_uart=1`, `dtoverlay=disable-bt`,
@@ -394,7 +393,7 @@ Hunting grounds, in order of ease:
 1. **stable-queue** — `https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git`,
    look in `queue-7.0/` for fixes not yet in the Ubuntu tree.
 2. **Mainline since the Ubuntu base** — `git log --oneline v7.0..v7.1 -- drivers/mmc/host
-   drivers/usb/dwc2 drivers/gpu/drm/vc4 drivers/net/ethernet/broadcom drivers/thermal`.
+drivers/usb/dwc2 drivers/gpu/drm/vc4 drivers/net/ethernet/broadcom drivers/thermal`.
 3. **Launchpad** — open bugs against `linux-raspi`: `https://bugs.launchpad.net/ubuntu/+source/linux-raspi`.
    A bug with a known upstream fix and no Ubuntu patch is the jackpot: the SRU justification is already written.
 4. **Ubuntu CVE tracker** — `git clone https://git.launchpad.net/ubuntu-cve-tracker`, find a
@@ -410,16 +409,16 @@ Subsystems worth watching on a Pi 4: `dwc2` (USB), `sdhci`/`bcm2835` (SD), `vc4`
 
 **Score candidates before committing:**
 
-| Criterion | Weight |
-|---|---|
-| Reproducible on your exact Pi 4 + 26.04 | must-have |
-| Small: 1–3 commits, one subsystem | must-have |
-| Real defect: crash, hang, wrong behaviour, data loss | must-have |
-| Upstream commit exists with `Fixes:` / `Cc: stable` | strong plus |
-| Already in the Ubuntu tree? | disqualify (`git log --grep`) |
-| Reviewer risk (touches core locking, ABI, or a huge series) | disqualify |
+| Criterion                                                   | Weight                        |
+| ----------------------------------------------------------- | ----------------------------- |
+| Reproducible on your exact Pi 4 + 26.04                     | must-have                     |
+| Small: 1–3 commits, one subsystem                           | must-have                     |
+| Real defect: crash, hang, wrong behaviour, data loss        | must-have                     |
+| Upstream commit exists with `Fixes:` / `Cc: stable`         | strong plus                   |
+| Already in the Ubuntu tree?                                 | disqualify (`git log --grep`) |
+| Reviewer risk (touches core locking, ABI, or a huge series) | disqualify                    |
 
-Avoid: pure style, `checkpatch` cosmetics, "enable this config" as your *signature* (fine as a
+Avoid: pure style, `checkpatch` cosmetics, "enable this config" as your _signature_ (fine as a
 warm-up, weak as a headline), and anything you cannot test.
 
 ### 7.3 File the Launchpad bug first
@@ -552,57 +551,68 @@ target the right tree.
 ## 8. 12-week checklist
 
 **Week 0 — kit**
+
 - [ ] Pi 4 + PSU + 2 SD cards + FT232H + relay in hand
 - [ ] Server image flashed, `rpi-eeprom-update` ≥ 2022-11-25
 - [ ] Wired, console working, `tio /dev/ttyUSB0` shows boot
 - [ ] Recovery card labelled and put away
 
 **Week 1 — harness + stock rebuild**
+
 - [ ] Container builds `linux-raspi` `master-next` unmodified
 - [ ] `.deb`s install, `uname -a` shows your build stamp
 - [ ] `bootlab run` returns PASS from a scripted reset
 - [ ] `docs/00-baseline.md` committed
 
 **Week 2 — boot chain + start hunting**
+
 - [ ] `docs/02-boot-chain.md` with the verified path firmware→kernel
 - [ ] Episode 1 + 2 filmed
 - [ ] 10 candidate patches scored in `patches/candidates.md`
 
 **Week 3 — UART + crash**
+
 - [ ] `docs/03-uart.md`, wiring diagram, `console.sh`
 - [ ] `labs/01-null-deref` reproduces and is decoded to a source line
 - [ ] Episodes 3 + 4 published
 
 **Week 4 — hang**
+
 - [ ] `labs/02-hang` reproduces; `initcall_debug` identifies the culprit
 - [ ] Episode 5 published
 
 **Week 5 — live kernel**
+
 - [ ] kgdb breakpoint + backtrace working over the one UART
 - [ ] Episode 6 published
 
 **Week 6 — commit to the patch**
+
 - [ ] One candidate chosen, reproducible before/after on stock kernel
 - [ ] LP bug filed with SRU template
 - [ ] Episode 7 published
 
 **Week 7 — patch + verify**
+
 - [ ] Patch rebased on current `master-next`, clean unskipped build
 - [ ] `verify.sh` produces a before/after pair with logs
 - [ ] `patches/` holds the final series
 
 **Week 8 — submit**
+
 - [ ] Cover letter + patch sent to `kernel-team@lists.ubuntu.com`
 - [ ] Bug updated with the list link
 - [ ] Episode 8 part A published
 
 **Weeks 9–11 — review loop**
+
 - [ ] Every review comment answered in-thread within 48 h
 - [ ] v2 sent with changelog
 - [ ] Episode 8 part B published
 - [ ] `docs/07-backport.md` written with the real thread quoted
 
 **Week 12 — package it**
+
 - [ ] README 90-second pitch + merged/submitted status
 - [ ] Resume bullets written
 - [ ] Application sent (or referral conversation had)
@@ -647,18 +657,18 @@ you will already have rehearsed on camera.
 
 ## 10. Risks and gotchas
 
-| Risk | Mitigation |
-|---|---|
-| Full build eats a day | ccache + raspi-only flavour + `skipabi` for iteration |
-| Tree moves under you | rebase on `master-next` right before building; record the SHA in the bug |
-| `.debs` won't install over stock (ABI) | match the ABI suffix; check `dpkg -l` before and after |
-| Pi doesn't boot after install | mount the FAT `system-boot` partition from the laptop, restore `vmlinuz`/initramfs; stock SD card as fallback |
-| FT232H not enumerated | check EEPROM mode, FT_PROG to UART, `0403:6014` in `lsusb` |
-| Console silent on `ttyAMA0` | Bluetooth owns PL011; add `dtoverlay=disable-bt`, or use `ttyS0` |
-| Patch rejected on scope | split it; publish the review anyway |
-| No good candidate found by week 6 | fall back to a bug you found in episodes 5–7 and write the `UBUNTU: SAUCE:` fix yourself |
-| Burnout | 2 evenings/week hard cap; the patch matters more than the upload schedule |
-| Trademark | don't publish `.debs` labelled Ubuntu; publish scripts and patches |
+| Risk                                   | Mitigation                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Full build eats a day                  | ccache + raspi-only flavour + `skipabi` for iteration                                                         |
+| Tree moves under you                   | rebase on `master-next` right before building; record the SHA in the bug                                      |
+| `.debs` won't install over stock (ABI) | match the ABI suffix; check `dpkg -l` before and after                                                        |
+| Pi doesn't boot after install          | mount the FAT `system-boot` partition from the laptop, restore `vmlinuz`/initramfs; stock SD card as fallback |
+| FT232H not enumerated                  | check EEPROM mode, FT_PROG to UART, `0403:6014` in `lsusb`                                                    |
+| Console silent on `ttyAMA0`            | Bluetooth owns PL011; add `dtoverlay=disable-bt`, or use `ttyS0`                                              |
+| Patch rejected on scope                | split it; publish the review anyway                                                                           |
+| No good candidate found by week 6      | fall back to a bug you found in episodes 5–7 and write the `UBUNTU: SAUCE:` fix yourself                      |
+| Burnout                                | 2 evenings/week hard cap; the patch matters more than the upload schedule                                     |
+| Trademark                              | don't publish `.debs` labelled Ubuntu; publish scripts and patches                                            |
 
 ---
 
