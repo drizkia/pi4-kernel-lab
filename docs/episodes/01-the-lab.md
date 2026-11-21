@@ -134,10 +134,11 @@ The phone already proved the AP works, so this is now a Pi-side problem. Cheapes
 1. **Did the seed apply at all?** The proof is a NetworkManager profile, not a file. If you can't log
    in yet, mount the card and confirm `network-config` exists and the SSID matches the AP
    **character for character** — case and trailing whitespace included. A typo here is silent.
-2. **`hidden: true` in the seed is wrong.** The AP advertises its SSID
-   (`nmcli -f 802-11-wireless.hidden connection show MyHotspot` → `no`), but the seed tells the
-   client to treat it as hidden. That means directed probe requests instead of using scan results,
-   which is a known source of slow or failed association on `brcmfmac`. Delete the line.
+2. **Check `hidden` in the seed after every flash.** The Imager wrote `hidden: true` on this card
+   even though the AP advertises its SSID (`nmcli -f 802-11-wireless.hidden connection show
+   MyHotspot` → `no`). A hidden flag makes the client send directed probe requests instead of using
+   scan results — a known source of slow or failed association on `brcmfmac`. It is removed from
+   this card; check it again if you re-flash.
 3. **`optional: true` means the boot does not wait for the network.** "It booted" is not evidence
    that WiFi worked — it is evidence that it didn't hang. Check `nmcli device status`.
 4. **Band and channel.** The AP must be on 2.4 GHz ch 1–13 under `regdomain=ID`. A Pi 4 can do
@@ -189,8 +190,9 @@ Do not cut the failed attempt out of the episode. Cut the five minutes of you st
 
 ## Appendix — what the card actually contains
 
-Read from the boot partition of the flashed card. **Redact the password and the hash before this
-goes anywhere near the repo.** This repo is public.
+Read from the boot partition of the flashed card. Redacted copies live in
+`docs/baseline/pre-boot/`, with the password and the hash replaced by `<redacted>`. Never commit
+the card's originals — this repo is public.
 
 `network-config` (netplan → NetworkManager):
 
@@ -208,7 +210,6 @@ network:
       regulatory-domain: "ID"
       access-points:
         "cyberlegion":
-          hidden: true          # AP is not actually hidden — drop this line
           password: "<redacted>"
       optional: true
 ```
@@ -296,7 +297,7 @@ Arch with `ufw`. The method is in the video; the plumbing goes here.
 - [ ] `docs/00-baseline.md` filled in — no `TBD` left
 - [ ] `cat /proc/cmdline` from the Pi compared against `current/cmdline.txt`
 - [ ] Seed files captured for the record with password and hash **redacted**
-- [ ] `network-config` SSID matches the AP exactly; `hidden: true` removed
+- [ ] `network-config` SSID matches the AP exactly; no `hidden:` flag
 - [ ] Phone control test recorded: fail → fix → pass, in one unbroken take
 - [ ] Episode 2 is at least 80% filmed (don't publish a promise you can't keep)
 - [ ] Repo pushed, README status updated
