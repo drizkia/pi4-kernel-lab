@@ -1,8 +1,8 @@
 # Pi 4 Kernel Lab — 12-week plan
 
-**North star:** produce **one merged Ubuntu kernel patch** (plus the public evidence around it).
-Everything else — the videos, the build scripts, the UART rig — exists to make that patch credible
-and to make you the obvious candidate.
+**North star:** produce **one patch submitted to the Ubuntu kernel team and carried through review** —
+merged if they take it, and the review thread either way. Everything else — the videos, the build
+scripts, the UART rig — exists to make that patch credible and to make you the obvious candidate.
 
 - Host: ASUS M5406WA, Omarchy (Arch), Zen 5, 12C/24T
 - Target: Raspberry Pi 4B, Ubuntu 26.04 LTS "Resolute Raccoon", kernel **7.0.0-10xx-raspi**
@@ -14,14 +14,24 @@ and to make you the obvious candidate.
 
 ## 0. Definition of done
 
-Ship all six or the portfolio is not finished:
+Two tiers, because only one of them is under your control.
+
+**You control these — ship all of them or the portfolio is not finished:**
 
 - [ ] A Launchpad bug with a complete **SRU template** for a real, user-visible Pi 4 defect.
 - [ ] A patch **submitted to `kernel-team@lists.ubuntu.com`** in the exact stable-patch format.
-- [ ] **Two Acked-by** from the kernel team (merged is better, but two acks is the bar).
 - [ ] Before/after evidence captured over UART: same reproducer, same board, `uname -a` in the log.
 - [ ] 8 published episodes + 8 written posts, each linking a commit, a log, and a diff.
-- [ ] `README.md` that a hiring manager can skim in 90 seconds and see the merged commit.
+- [ ] `README.md` a hiring manager can skim in 90 seconds: the bug, the patch, the thread.
+
+**The team controls these — aim for them, never promise them:**
+
+- [ ] One, then two `Acked-by` from Canonical engineers.
+- [ ] The patch landing in `master-next` (ships in the next upload).
+- [ ] Merged and present in a released `linux-raspi` update.
+
+A rejected patch with a public, technical review thread still satisfies every box in the first tier.
+That is the honest bar: **submitted and reviewed**, not **merged**.
 
 Stretch: a second patch (different subsystem), or the same fix carried to noble's HWE 7.0 kernel.
 
@@ -329,7 +339,7 @@ Always cold-open on the failure, then the plan, then the work, then the lesson.
 | 5   | Reading an arm64 oops without guessing          | 15     | PC/LR decoded to a source line                      |
 | 6   | Debugging a boot that prints nothing            | 15     | `initcall_debug` narrowing 3000 calls to 1          |
 | 7   | A live kernel: ftrace and kgdb over one wire    | 18     | breakpoint hit, backtrace on the laptop             |
-| 8   | Getting a patch into Ubuntu (2 parts)           | 20–25  | two Acked-by on the list                            |
+| 8   | Getting a patch into Ubuntu (2 parts)           | 20–25  | a Canonical engineer reviewing your patch in public  |
 
 ### Episode detail
 
@@ -381,10 +391,23 @@ you will make, because it's the one where a Canonical engineer talked to you in 
 
 Not "I compiled a kernel with my patch." It means: an upstream fix that Ubuntu does **not** have yet,
 carried into the Ubuntu tree in Canonical's exact format, justified with an SRU bug, verified on real
-hardware, and accepted by the team that owns the tree.
+hardware, and offered to the team that owns the tree in the form they can accept.
 
 Target: **`linux-raspi`, resolute (26.04), kernel 7.0.0-10xx-raspi.**
 If the bug also affects generic arm64, target `linux` instead — more visible, same process.
+
+**How likely is a merge, honestly?** For a newcomer submitting one small, correctly formatted
+cherry-pick of an upstream fix that reproduces on the target hardware: roughly even odds. The variance
+is not in kernel knowledge, it is in the bug you pick, whether the tree already carries the fix, and
+reviewer availability. Budget two or three review iterations and 2–8 weeks of latency.
+
+The failure modes are mundane, not humiliating: the bug doesn't reproduce on your board; the fix is
+already queued in `master-next`; the reviewer wants the series split; the patch needs to go upstream
+first; you hit a freeze window. None of these mean you were wrong to try.
+
+This is why the deliverable is **submitted and reviewed**, not merged (§0). A thread where a
+Canonical engineer argues with you about locking is a better artifact than a silent merge — and it is
+the part you can guarantee by doing the work.
 
 ### 7.2 Hunting the patch (start in week 2, not week 6)
 
