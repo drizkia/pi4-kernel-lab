@@ -1,0 +1,1 @@
+Linux pi 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64 GNU/Linux

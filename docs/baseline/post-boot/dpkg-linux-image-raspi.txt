@@ -1,0 +1,13 @@
+Package: linux-image-raspi
+Status: install ok installed
+Priority: optional
+Section: kernel
+Installed-Size: 11
+Maintainer: Ubuntu Kernel Team <kernel-team@lists.ubuntu.com>
+Architecture: arm64
+Source: linux-meta-raspi
+Version: 7.0.0-1024.24
+Depends: linux-image-7.0.0-1024-raspi, linux-firmware
+Description: Raspberry Pi Linux kernel image
+ This package will always depend on the latest Raspberry Pi Linux
+ kernel image available.

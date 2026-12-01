@@ -1,0 +1,1391 @@
+[    2.255639] pi kernel: Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    2.255776] pi kernel: Linux version 7.0.0-1024-raspi (buildd@bos03-arm64-104) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 (Ubuntu 7.0.0-1024.24-raspi 7.0.14)
+[    2.255816] pi kernel: KASLR enabled
+[    2.255855] pi kernel: random: crng init done
+[    2.255887] pi kernel: Machine model: Raspberry Pi 4 Model B Rev 1.1
+[    2.255918] pi kernel: Malformed early option 'numa'
+[    2.255954] pi kernel: efi: UEFI not found.
+[    2.255984] pi kernel: Reserved memory: created CMA memory pool at 0x000000000ac00000, size 512 MiB
+[    2.256106] pi kernel: OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    2.256147] pi kernel: OF: reserved mem: 0x000000000ac00000..0x000000002abfffff (524288 KiB) map reusable linux,cma
+[    2.256182] pi kernel: OF: reserved mem: 0x000000003ef745e0..0x000000003ef749cb (0 KiB) nomap non-reusable nvram@0
+[    2.256215] pi kernel: OF: reserved mem: 0x000000003ef743a0..0x000000003ef7459f (0 KiB) nomap non-reusable nvram@1
+[    2.256238] pi kernel: NUMA: Faking a node at [mem 0x0000000000000000-0x00000000fbffffff]
+[    2.256275] pi kernel: NODE_DATA(0) allocated [mem 0xfb7fd800-0xfb801d7f]
+[    2.256318] pi kernel: Zone ranges:
+[    2.256349] pi kernel:   DMA      [mem 0x0000000000000000-0x000000003fffffff]
+[    2.256372] pi kernel:   DMA32    [mem 0x0000000040000000-0x00000000fbffffff]
+[    2.256403] pi kernel:   Normal   empty
+[    2.256434] pi kernel: Movable zone start for each node
+[    2.256465] pi kernel: Early memory node ranges
+[    2.256487] pi kernel:   node   0: [mem 0x0000000000000000-0x000000003b3fffff]
+[    2.256509] pi kernel:   node   0: [mem 0x0000000040000000-0x00000000fbffffff]
+[    2.256541] pi kernel: Initmem setup node 0 [mem 0x0000000000000000-0x00000000fbffffff]
+[    2.256573] pi kernel: On node 0, zone DMA32: 19456 pages in unavailable ranges
+[    2.256595] pi kernel: On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    2.256627] pi kernel: percpu: Embedded 56 pages/cpu s103768 r8192 d117416 u229376
+[    2.256649] pi kernel: pcpu-alloc: s103768 r8192 d117416 u229376 alloc=56*4096
+[    2.256687] pi kernel: pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    2.256718] pi kernel: Detected PIPT I-cache on CPU0
+[    2.256749] pi kernel: CPU features: detected: Spectre-v2
+[    2.256781] pi kernel: CPU features: detected: Spectre-v3a
+[    2.256803] pi kernel: CPU features: detected: Spectre-v4
+[    2.256824] pi kernel: CPU features: detected: Spectre-BHB
+[    2.256856] pi kernel: CPU features: kernel page table isolation forced ON by KASLR
+[    2.256887] pi kernel: CPU features: detected: Kernel page table isolation (KPTI)
+[    2.256909] pi kernel: CPU features: detected: ARM erratum 1742098
+[    2.256931] pi kernel: CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    2.256952] pi kernel: alternatives: applying boot alternatives
+[    2.256978] pi kernel: Kernel command line: coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 numa_policy=interleave nvme.max_host_mem_size_mb=0 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=2 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=DC:A6:32:11:E6:35 vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyS0,115200 multipath=off dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 panic=10 rootwait fixrtc
+[    2.257308] pi kernel: mempolicy: NUMA default policy overridden to 'interleave:0'
+[    2.257353] pi kernel: DMA IOMMU NUMA default policy overridden to 'interleave:0'
+[    2.257377] pi kernel: Unknown kernel command line parameters "fixrtc multipath=off", will be passed to user space.
+[    2.257400] pi kernel: printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+[    2.257433] pi kernel: Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    2.257455] pi kernel: Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    2.257477] pi kernel: software IO TLB: area num 4.
+[    2.257515] pi kernel: software IO TLB: mapped [mem 0x0000000037400000-0x000000003b400000] (64MB)
+[    2.257548] pi kernel: Fallback order for Node 0: 0 
+[    2.257580] pi kernel: Built 1 zonelists, mobility grouping on.  Total pages: 1012736
+[    2.257601] pi kernel: Policy zone: DMA32
+[    2.257624] pi kernel: mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    2.257656] pi kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    2.257691] pi kernel: ftrace: allocating 51762 entries in 204 pages
+[    2.257713] pi kernel: ftrace: allocated 204 pages with 4 groups
+[    2.257735] pi kernel: Dynamic Preempt: lazy
+[    2.257757] pi kernel: rcu: Preemptible hierarchical RCU implementation.
+[    2.257782] pi kernel: rcu:         RCU restricting CPUs from NR_CPUS=16 to nr_cpu_ids=4.
+[    2.257804] pi kernel:         Trampoline variant of Tasks RCU enabled.
+[    2.257827] pi kernel:         Rude variant of Tasks RCU enabled.
+[    2.257848] pi kernel:         Tracing variant of Tasks RCU enabled.
+[    2.257870] pi kernel: rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    2.257900] pi kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    2.257922] pi kernel: RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    2.257944] pi kernel: RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    2.257965] pi kernel: NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    2.257996] pi kernel: Root IRQ handler: gic_handle_irq
+[    2.258119] pi kernel: GIC: Using split EOI/Deactivate mode
+[    2.258141] pi kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    2.258163] pi kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    2.258196] pi kernel: arch_timer: cp15 timer running at 54.00MHz (phys).
+[    2.258228] pi kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xc743ce346, max_idle_ns: 440795203123 ns
+[    2.258250] pi kernel: sched_clock: 56 bits at 54MHz, resolution 18ns, wraps every 4398046511102ns
+[    2.258275] pi kernel: Console: colour dummy device 80x25
+[    2.258309] pi kernel: printk: legacy console [tty1] enabled
+[    2.258342] pi kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 108.00 BogoMIPS (lpj=54000)
+[    2.258393] pi kernel: pid_max: default: 32768 minimum: 301
+[    2.258418] pi kernel: landlock: Up and running.
+[    2.258450] pi kernel: Yama: becoming mindful.
+[    2.258474] pi kernel: AppArmor: AppArmor initialized
+[    2.258509] pi kernel: AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+[    2.258542] pi kernel: Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    2.258566] pi kernel: Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    2.258600] pi kernel: VFS: Finished mounting rootfs on nullfs
+[    2.258624] pi kernel: rcu: Hierarchical SRCU implementation.
+[    2.258664] pi kernel: rcu:         Max phase no-delay instances is 400.
+[    2.258688] pi kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    2.258721] pi kernel: EFI services will not be available.
+[    2.258744] pi kernel: smp: Bringing up secondary CPUs ...
+[    2.258777] pi kernel: Detected PIPT I-cache on CPU1
+[    2.258800] pi kernel: CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[    2.258823] pi kernel: Detected PIPT I-cache on CPU2
+[    2.258846] pi kernel: CPU2: Booted secondary processor 0x0000000002 [0x410fd083]
+[    2.258869] pi kernel: Detected PIPT I-cache on CPU3
+[    2.258902] pi kernel: CPU3: Booted secondary processor 0x0000000003 [0x410fd083]
+[    2.258941] pi kernel: smp: Brought up 1 node, 4 CPUs
+[    2.258964] pi kernel: SMP: Total of 4 processors activated.
+[    2.258987] pi kernel: CPU: All CPU(s) started at EL2
+[    2.259055] pi kernel: CPU features: detected: 32-bit EL0 Support
+[    2.259080] pi kernel: CPU features: detected: 32-bit EL1 Support
+[    2.259103] pi kernel: CPU features: detected: CRC32 instructions
+[    2.259126] pi kernel: CPU features: detected: PMUv3
+[    2.259148] pi kernel: alternatives: applying system-wide alternatives
+[    2.259182] pi kernel: CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    2.259208] pi kernel: Memory: 3260664K/4050944K available (18368K kernel code, 3126K rwdata, 11840K rodata, 8064K init, 716K bss, 258712K reserved, 524288K cma-reserved)
+[    2.259232] pi kernel: devtmpfs: initialized
+[    2.259255] pi kernel: Enabled cp15_barrier support
+[    2.259278] pi kernel: Enabled setend support
+[    2.259301] pi kernel: posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    2.259326] pi kernel: futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    2.259349] pi kernel: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    2.259384] pi kernel: 0 pages in range for non-PLT usage
+[    2.259414] pi kernel: 513712 pages in range for PLT usage
+[    2.259436] pi kernel: DMI not present or invalid.
+[    2.259459] pi kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    2.259483] pi kernel: DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    2.259506] pi kernel: DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    2.259530] pi kernel: audit: initializing netlink subsys (disabled)
+[    2.259553] pi kernel: audit: type=2000 audit(0.024:1): state=initialized audit_enabled=0 res=1
+[    2.259594] pi kernel: thermal_sys: Registered thermal governor 'fair_share'
+[    2.259617] pi kernel: thermal_sys: Registered thermal governor 'bang_bang'
+[    2.259640] pi kernel: thermal_sys: Registered thermal governor 'step_wise'
+[    2.259671] pi kernel: thermal_sys: Registered thermal governor 'user_space'
+[    2.259694] pi kernel: cpuidle: using governor ladder
+[    2.259728] pi kernel: cpuidle: using governor menu
+[    2.259765] pi kernel: hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    2.259788] pi kernel: ASID allocator initialised with 32768 entries
+[    2.259810] pi kernel: Serial: AMBA PL011 UART driver
+[    2.259834] pi kernel: /soc/interrupt-controller@40041000: Fixed dependency cycle(s) with /soc/interrupt-controller@40041000
+[    2.260654] pi kernel: bcm2835-mbox fe00b880.mailbox: mailbox enabled
+[    2.261335] pi kernel: raspberrypi-firmware soc:firmware: Attached to firmware from 2026-02-11T18:28:41, variant start
+[    2.261989] pi kernel: raspberrypi-firmware soc:firmware: Firmware hash is ce768004a1c9657e60b33b0cc413d8e07320cb0d
+[    2.262082] pi kernel: /scb-bus@fc000000/pcie@7d500000: Fixed dependency cycle(s) with /scb-bus@fc000000/pcie@7d500000
+[    2.262108] pi kernel: /scb-bus@fc000000/pcie@7d500000: Fixed dependency cycle(s) with /scb-bus@fc000000/pcie@7d500000
+[    2.262132] pi kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    2.262173] pi kernel: HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    2.262198] pi kernel: HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    2.262222] pi kernel: HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    2.262245] pi kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    2.262269] pi kernel: HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    2.262292] pi kernel: HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    2.262316] pi kernel: HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    2.262994] pi kernel: bcm2835-dma fe007000.dma-controller: DMA legacy API manager, dmachans=0x1
+[    2.263090] pi kernel: iommu: Default domain type: Translated
+[    2.263135] pi kernel: iommu: DMA domain TLB invalidation policy: strict mode
+[    2.263159] pi kernel: SCSI subsystem initialized
+[    2.263183] pi kernel: usbcore: registered new interface driver usbfs
+[    2.263207] pi kernel: usbcore: registered new interface driver hub
+[    2.263231] pi kernel: usbcore: registered new device driver usb
+[    2.263254] pi kernel: pps_core: LinuxPPS API ver. 1 registered
+[    2.263278] pi kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    2.263302] pi kernel: PTP clock support registered
+[    2.263333] pi kernel: EDAC MC: Ver: 3.0.0
+[    2.263358] pi kernel: NetLabel: Initializing
+[    2.263381] pi kernel: NetLabel:  domain hash size = 128
+[    2.263405] pi kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    2.263429] pi kernel: NetLabel:  unlabeled traffic allowed by default
+[    2.263452] pi kernel: vgaarb: loaded
+[    2.263475] pi kernel: clocksource: Switched to clocksource arch_sys_counter
+[    2.263499] pi kernel: VFS: Disk quotas dquot_6.6.0
+[    2.263523] pi kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    2.263546] pi kernel: AppArmor: AppArmor Filesystem Enabled
+[    2.263578] pi kernel: NET: Registered PF_INET protocol family
+[    2.263602] pi kernel: IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    2.263627] pi kernel: tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    2.263652] pi kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.263676] pi kernel: TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.263700] pi kernel: TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    2.263724] pi kernel: TCP: Hash tables configured (established 32768 bind 32768)
+[    2.263747] pi kernel: MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    2.263779] pi kernel: UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    2.263804] pi kernel: UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    2.263828] pi kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.263852] pi kernel: NET: Registered PF_XDP protocol family
+[    2.263875] pi kernel: PCI: CLS 0 bytes, default 64
+[    2.263898] pi kernel: Trying to unpack rootfs image as initramfs...
+[    2.263921] pi kernel: kvm [1]: nv: 570 coarse grained trap handlers
+[    2.263943] pi kernel: kvm [1]: nv: 664 fine grained trap handlers
+[    2.263967] pi kernel: kvm [1]: IPA Size Limit: 44 bits
+[    2.264024] pi kernel: kvm [1]: vgic interrupt IRQ9
+[    2.264058] pi kernel: kvm [1]: Hyp nVHE mode initialized successfully
+[    2.264082] pi kernel: Initialise system trusted keyrings
+[    2.264105] pi kernel: Key type blacklist registered
+[    2.264128] pi kernel: workingset: timestamp_bits=40 max_order=20 bucket_order=0
+[    2.264152] pi kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    2.264175] pi kernel: Key type asymmetric registered
+[    2.264198] pi kernel: Asymmetric key parser 'x509' registered
+[    2.264221] pi kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    2.264257] pi kernel: io scheduler mq-deadline registered
+[    2.264281] pi kernel: irq_brcmstb_l2: registered L2 intc (/soc/interrupt-controller@7ef00100, parent irq: 23)
+[    2.265049] pi kernel: pinctrl-bcm2835 fe200000.gpio: GPIO_OUT persistence: yes
+[    2.265099] pi kernel: Freeing initrd memory: 69164K
+[    2.265123] pi kernel: ledtrig-cpu: registered to indicate activity on CPUs
+[    2.265699] pi kernel: brcm-pcie fd500000.pcie: host bridge /scb-bus@fc000000/pcie@7d500000 ranges:
+[    2.266328] pi kernel: brcm-pcie fd500000.pcie:      MEM 0x0600000000..0x063fffffff -> 0x00c0000000
+[    2.266967] pi kernel: brcm-pcie fd500000.pcie:   IB MEM 0x0000000000..0x00bfffffff -> 0x0400000000
+[    2.267647] pi kernel: brcm-pcie fd500000.pcie: PCI host bridge to bus 0000:00
+[    2.268434] pi kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.269126] pi kernel: pci_bus 0000:00: root bus resource [mem 0x600000000-0x63fffffff] (bus address [0xc0000000-0xffffffff])
+[    2.269799] pi kernel: pci 0000:00:00.0: [14e4:2711] type 01 class 0x060400 PCIe Root Port
+[    2.270481] pi kernel: pci 0000:00:00.0: PCI bridge to [bus 00]
+[    2.271215] pi kernel: pci 0000:00:00.0:   bridge window [mem 0x80000000-0xbfffffff]
+[    2.271923] pi kernel: pci 0000:00:00.0: PME# supported from D0 D3hot
+[    2.272631] pi kernel: pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    2.273399] pi kernel: pci_bus 0000:01: supply vpcie3v3 not found, using dummy regulator
+[    2.274116] pi kernel: pci_bus 0000:01: supply vpcie3v3aux not found, using dummy regulator
+[    2.274807] pi kernel: pci_bus 0000:01: supply vpcie12v not found, using dummy regulator
+[    2.275510] pi kernel: brcm-pcie fd500000.pcie: clkreq-mode set to default
+[    2.276090] pi kernel: brcm-pcie fd500000.pcie: link up, 5.0 GT/s PCIe x1 (SSC)
+[    2.276862] pi kernel: pci 0000:01:00.0: [1106:3483] type 00 class 0x0c0330 PCIe Endpoint
+[    2.277704] pi kernel: pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x00000fff 64bit]
+[    2.278473] pi kernel: pci 0000:01:00.0: ASPM: VL805 fixup applied
+[    2.279261] pi kernel: pci 0000:01:00.0: PME# supported from D0 D3cold
+[    2.280098] pi kernel: pci 0000:01:00.0: ASPM: default states L0s L1
+[    2.280839] pi kernel: pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    2.281557] pi kernel: pci 0000:00:00.0: bridge window [mem 0x600000000-0x6000fffff]: assigned
+[    2.282300] pi kernel: pci 0000:01:00.0: BAR 0 [mem 0x600000000-0x600000fff 64bit]: assigned
+[    2.282989] pi kernel: pci 0000:00:00.0: PCI bridge to [bus 01]
+[    2.283738] pi kernel: pci 0000:00:00.0:   bridge window [mem 0x600000000-0x6000fffff]
+[    2.284442] pi kernel: pci_bus 0000:00: resource 4 [mem 0x600000000-0x63fffffff]
+[    2.285146] pi kernel: pci_bus 0000:01: resource 1 [mem 0x600000000-0x6000fffff]
+[    2.285821] pi kernel: pcieport 0000:00:00.0: enabling device (0000 -> 0002)
+[    2.286568] pi kernel: pcieport 0000:00:00.0: PME: Signaling with IRQ 27
+[    2.287391] pi kernel: pcieport 0000:00:00.0: AER: enabled with IRQ 27
+[    2.287477] pi kernel: Serial: 8250/16550 driver, 1 ports, IRQ sharing enabled
+[    2.288443] pi kernel: bcm2835-aux-uart fe215040.serial: there is not valid maps for state default
+[    2.288562] pi kernel: printk: console [ttyS0] disabled
+[    2.288594] pi kernel: fe215040.serial: ttyS0 at MMIO 0xfe215040 (irq = 28, base_baud = 62500000) is a 16550
+[    2.288622] pi kernel: printk: console [ttyS0] enabled
+[    2.289532] pi kernel: iproc-rng200 fe104000.rng: hwrng registered
+[    2.289611] pi kernel: vc-mem: phys_addr:0x00000000 mem_base=0x3ec00000 mem_size:0x40000000(1024 MiB)
+[    2.289639] pi kernel: loop: module loaded
+[    2.290378] pi kernel: bcm2835-power bcm2835-power: Broadcom BCM2835 power domains driver
+[    2.291063] pi kernel: bcmgenet fd580000.ethernet: GENET 5.0 EPHY: 0x0000
+[    2.291721] pi kernel: unimac-mdio unimac-mdio.-19: Broadcom UniMAC MDIO bus
+[    2.291770] pi kernel: usbcore: registered new interface driver lan78xx
+[    2.291796] pi kernel: usbcore: registered new interface driver smsc95xx
+[    2.292567] pi kernel: xhci_hcd 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.293315] pi kernel: xhci_hcd 0000:01:00.0: xHCI Host Controller
+[    2.293986] pi kernel: xhci_hcd 0000:01:00.0: new USB bus registered, assigned bus number 1
+[    2.294638] pi kernel: xhci_hcd 0000:01:00.0: hcc params 0x002841eb hci version 0x100 quirks 0x0300240000000890
+[    2.295342] pi kernel: xhci_hcd 0000:01:00.0: xHCI Host Controller
+[    2.296075] pi kernel: xhci_hcd 0000:01:00.0: new USB bus registered, assigned bus number 2
+[    2.296791] pi kernel: xhci_hcd 0000:01:00.0: Host supports USB 3.0 SuperSpeed
+[    2.297582] pi kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    2.298233] pi kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.298757] pi kernel: usb usb1: Product: xHCI Host Controller
+[    2.299372] pi kernel: usb usb1: Manufacturer: Linux 7.0.0-1024-raspi xhci-hcd
+[    2.299974] pi kernel: usb usb1: SerialNumber: 0000:01:00.0
+[    2.300879] pi kernel: hub 1-0:1.0: USB hub found
+[    2.301703] pi kernel: hub 1-0:1.0: 1 port detected
+[    2.302421] pi kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    2.302976] pi kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.303555] pi kernel: usb usb2: Product: xHCI Host Controller
+[    2.304198] pi kernel: usb usb2: Manufacturer: Linux 7.0.0-1024-raspi xhci-hcd
+[    2.304792] pi kernel: usb usb2: SerialNumber: 0000:01:00.0
+[    2.305626] pi kernel: hub 2-0:1.0: USB hub found
+[    2.306420] pi kernel: hub 2-0:1.0: 4 ports detected
+[    2.306470] pi kernel: mousedev: PS/2 mouse device common for all mice
+[    2.306496] pi kernel: i2c_dev: i2c /dev entries driver
+[    2.307079] pi kernel: bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+[    2.307133] pi kernel: sdhci: Secure Digital Host Controller Interface driver
+[    2.307159] pi kernel: sdhci: Copyright(c) Pierre Ossman
+[    2.307183] pi kernel: sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.307207] pi kernel: hid: raw HID events driver (C) Jiri Kosina
+[    2.307232] pi kernel: hw perfevents: enabled with armv8_cortex_a72 PMU driver, 7 (0,8000003f) counters available
+[    2.307256] pi kernel: NET: Registered PF_INET6 protocol family
+[    2.307280] pi kernel: Segment Routing with IPv6
+[    2.307303] pi kernel: In-situ OAM (IOAM) with IPv6
+[    2.307327] pi kernel: NET: Registered PF_PACKET protocol family
+[    2.307359] pi kernel: Key type dns_resolver registered
+[    2.307384] pi kernel: registered taskstats version 1
+[    2.307409] pi kernel: Loading compiled-in X.509 certificates
+[    2.307433] pi kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 642836f40fa7c6be25f4d68c857419b9204e2cb6'
+[    2.307458] pi kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[    2.307482] pi kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[    2.307506] pi kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[    2.307531] pi kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[    2.307563] pi kernel: blacklist: Loading compiled-in revocation X.509 certificates
+[    2.307588] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[    2.307612] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[    2.307637] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[    2.307662] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[    2.307686] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[    2.307711] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[    2.307736] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[    2.307772] pi kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[    2.307797] pi kernel: mmc1: SDHCI controller on fe300000.mmcnr [fe300000.mmcnr] using PIO
+[    2.307821] pi kernel: Demotion targets for Node 0: null
+[    2.307845] pi kernel: Key type .fscrypt registered
+[    2.307869] pi kernel: Key type fscrypt-provisioning registered
+[    2.307893] pi kernel: Key type big_key registered
+[    2.307917] pi kernel: mmc1: new high speed SDIO card at address 0001
+[    2.307941] pi kernel: Key type encrypted registered
+[    2.307965] pi kernel: AppArmor: AppArmor sha256 policy hashing enabled
+[    2.307997] pi kernel: ima: No TPM chip found, activating TPM-bypass!
+[    2.308053] pi kernel: ima: Allocated hash algorithm: sha256
+[    2.308078] pi kernel: ima: No architecture policies found
+[    2.308103] pi kernel: evm: Initialising EVM extended attributes:
+[    2.308127] pi kernel: evm: security.selinux
+[    2.308151] pi kernel: evm: security.SMACK64
+[    2.308174] pi kernel: evm: security.SMACK64EXEC
+[    2.308198] pi kernel: evm: security.SMACK64TRANSMUTE
+[    2.308221] pi kernel: evm: security.SMACK64MMAP
+[    2.308257] pi kernel: evm: security.apparmor
+[    2.308280] pi kernel: evm: security.ima
+[    2.308303] pi kernel: evm: security.capability
+[    2.308329] pi kernel: evm: HMAC attrs: 0x1
+[    2.309122] pi kernel: uart-pl011 fe201000.serial: there is not valid maps for state default
+[    2.309805] pi kernel: uart-pl011 fe201000.serial: cts_event_workaround enabled
+[    2.309863] pi kernel: fe201000.serial: ttyAMA1 at MMIO 0xfe201000 (irq = 41, base_baud = 0) is a PL011 rev3
+[    2.310674] pi kernel: serial serial0: tty port ttyAMA1 registered
+[    2.310749] pi kernel: of_cfs_init
+[    2.310775] pi kernel: of_cfs_init: OK
+[    2.310799] pi kernel: clk: Disabling unused clocks
+[    2.310823] pi kernel: PM: genpd: Disabling unused power domains
+[    2.310847] pi kernel: mmc0: SDHCI controller on fe340000.mmc [fe340000.mmc] using ADMA
+[    2.310871] pi kernel: Freeing unused kernel memory: 8064K
+[    2.310894] pi kernel: Checked W+X mappings: passed, no W+X pages found
+[    2.310918] pi kernel: Run /init as init process
+[    2.310949] pi kernel:   with arguments:
+[    2.310973] pi kernel:     /init
+[    2.310997] pi kernel:     fixrtc
+[    2.311052] pi kernel:   with environment:
+[    2.311077] pi kernel:     HOME=/
+[    2.311101] pi kernel:     TERM=linux
+[    2.311124] pi kernel:     multipath=off
+[    2.311152] pi systemd[1]: System time advanced to built-in epoch: Mon 2026-07-27 20:44:02 UTC
+[    2.311919] pi kernel: usb 1-1: new high-speed USB device number 2 using xhci_hcd
+[    2.311975] pi systemd[1]: Inserted module 'autofs4'
+[    2.312020] pi kernel: mmc0: new UHS-I speed DDR50 SDHC card at address aaaa
+[    2.312651] pi kernel: usb 1-1: New USB device found, idVendor=2109, idProduct=3431, bcdDevice= 4.21
+[    2.313309] pi kernel: usb 1-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[    2.313915] pi kernel: usb 1-1: Product: USB2.0 Hub
+[    2.313968] pi systemd[1]: Successfully made /usr/ read-only.
+[    2.314027] pi systemd[1]: systemd 259.5-0ubuntu3.4 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    2.314091] pi systemd[1]: Detected architecture arm64.
+[    2.314119] pi systemd[1]: Running in initrd.
+[    2.314147] pi systemd[1]: Hostname set to <pi>.
+[    2.314984] pi kernel: hub 1-1:1.0: USB hub found
+[    2.315777] pi kernel: hub 1-1:1.0: 4 ports detected
+[    2.315821] pi systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    2.315850] pi systemd[1]: Queued start job for default target initrd.target.
+[    2.315894] pi systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    2.315924] pi systemd[1]: Expecting device dev-disk-by\x2dlabel-writable.device - /dev/disk/by-label/writable...
+[    2.315951] pi systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
+[    2.315978] pi systemd[1]: Reached target paths.target - Path Units.
+[    2.316031] pi systemd[1]: Reached target slices.target - Slice Units.
+[    2.316063] pi systemd[1]: Reached target swap.target - Swaps.
+[    2.316090] pi systemd[1]: Reached target timers.target - Timer Units.
+[    2.316117] pi systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    2.316153] pi systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    2.316180] pi systemd[1]: Listening on systemd-networkd.socket - Network Management Netlink Socket.
+[    2.316225] pi systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    2.316259] pi systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    2.316287] pi systemd[1]: Reached target sockets.target - Socket Units.
+[    2.316314] pi systemd[1]: Starting dracut-cmdline-ask.service - dracut ask for additional cmdline parameters...
+[    2.316342] pi systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    2.316377] pi systemd[1]: systemd-battery-check.service - Early Battery Level Check skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/class/power_supply
+[    2.316405] pi systemd[1]: Starting systemd-journald.service - Journal Service...
+[    2.316431] pi systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    2.316459] pi systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[    2.316487] pi systemd[1]: systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.316514] pi systemd[1]: Finished dracut-cmdline-ask.service - dracut ask for additional cmdline parameters.
+[    2.316541] pi systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    2.316568] pi systemd[1]: Starting dracut-cmdline.service - dracut cmdline hook...
+[    2.316604] pi systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    2.316631] pi systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    2.316659] pi systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    2.316687] pi systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[    2.316715] pi systemd[1]: Reached target network-pre.target - Preparation for Network.
+[    2.316742] pi systemd[1]: Listening on systemd-networkd-resolve-hook.socket - Network Management Resolve Hook Socket.
+[    2.316770] pi systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    2.316798] pi systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    2.316836] pi systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    2.316949] pi systemd-journald[145]: Collecting audit messages is disabled.
+[    2.317044] pi systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    2.317074] pi systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    2.317102] pi systemd[1]: Reached target local-fs.target - Local File Systems.
+[    2.317133] pi systemd-journald[145]: Journal started
+[    2.317184] pi systemd-journald[145]: Runtime Journal (/run/log/journal/7fbde7f0122e414ba6b603c1e0b514f9) is 8M, max 75.5M, 67.5M free.
+[    2.135170] pi systemd-modules-load[146]: Module 'i2c_dev' is built in
+[    2.318370] pi systemd[1]: Started systemd-journald.service - Journal Service.
+[    2.320207] pi dracut-cmdline[149]: dracut-110-11ubuntu0.1
+[    2.320207] pi dracut-cmdline[149]: Using kernel command line parameters:  root=UUID=7c5db047-f0c5-42e3-9fe5-4896426d1be3 rootfstype=ext4 rootflags=rw,relatime   coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 numa_policy=interleave nvme.max_host_mem_size_mb=0 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=2 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=DC:A6:32:11:E6:35 vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyS0,115200 multipath=off dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 panic=10 rootwait fixrtc
+[    2.321807] pi dracut-cmdline[149]: Warning: Kernel command line option 'copymods' is deprecated, use 'rd.driver.export' instead.
+[    2.330471] pi systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    2.367166] pi systemd-tmpfiles[226]: /usr/lib/tmpfiles.d/systemd.conf:33: Duplicate line for path "/var/lib/systemd", ignoring.
+[    2.367404] pi systemd-tmpfiles[226]: /usr/lib/tmpfiles.d/var.conf:14: Duplicate line for path "/var/log", ignoring.
+[    2.377370] pi systemd[1]: Finished dracut-cmdline.service - dracut cmdline hook.
+[    2.378908] pi systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    2.384374] pi systemd[1]: Starting dracut-pre-udev.service - dracut pre-udev hook...
+[    2.444209] pi systemd[1]: Finished dracut-pre-udev.service - dracut pre-udev hook.
+[    2.448987] pi systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    2.536455] pi systemd-udevd[254]: Using default interface naming scheme 'v259'.
+[    2.564966] pi systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    2.565822] pi systemd[1]: dracut-pre-trigger.service - dracut pre-trigger hook skipped, no trigger condition checks were met.
+[    2.570365] pi systemd[1]: Starting systemd-networkd.service - Network Management...
+[    2.573645] pi systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    2.662136] pi systemd-networkd[256]: Failed to open nftables netlink socket. IPMasquerade= and NFTSet= settings will not be applied. Ignoring: Protocol not supported
+[    2.669855] pi systemd-networkd[256]: lo: Link UP
+[    2.669876] pi systemd-networkd[256]: lo: Gained carrier
+[    2.702520] pi systemd[1]: Started systemd-networkd.service - Network Management.
+[    2.703047] pi systemd[1]: Reached target network.target - Network.
+[    2.703282] pi systemd[1]: systemd-networkd-wait-online.service - Wait for Network to be Online skipped, unmet condition check ConditionPathExists=/run/networkd/initrd/neednet
+[    3.010622] pi systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    3.011581] pi systemd[1]: Reached target sysinit.target - System Initialization.
+[    3.011874] pi systemd[1]: Reached target basic.target - Basic System.
+[    3.012545] pi systemd[1]: System is tainted: unmerged-bin
+[    3.015045] pi systemd[1]: Starting dracut-initqueue.service - dracut initqueue hook...
+[    3.076526] pi systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    3.077523] pi systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    3.121272] pi systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    3.154821] pi systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    3.163258] pi (udev-worker)[279]: eth0: Config file /usr/lib/systemd/network/10-raspi-eth0.link is applied to device based on potentially unpredictable interface name.
+[    3.191946] pi systemd-networkd[256]: eth0: Configuring with /run/systemd/network/zzzz-dracut-default.network.
+[    3.196056] pi kernel: bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[    3.197874] pi systemd-networkd[256]: eth0: Link UP
+[    3.198228] pi kernel: bcmgenet fd580000.ethernet eth0: Link is Down
+[    3.379114] pi kernel: brcmstb-i2c fef04500.i2c:  @97500hz registered in polling mode
+[    3.385237] pi kernel: brcmstb-i2c fef09500.i2c:  @97500hz registered in polling mode
+[    3.393101] pi kernel: dwc2 fe980000.usb: supply vusb_d not found, using dummy regulator
+[    3.421101] pi kernel: dwc2 fe980000.usb: supply vusb_a not found, using dummy regulator
+[    3.434111] pi kernel: mmcblk0: mmc0:aaaa SB16G 14.8 GiB
+[    3.495061] pi kernel:  mmcblk0: p1 p2
+[    3.495161] pi kernel: mmcblk0: mmc0:aaaa SB16G 14.8 GiB (quirks 0x0000c000)
+[    3.632116] pi kernel: dwc2 fe980000.usb: EPs: 8, dedicated fifos, 4080 entries in SPRAM
+[    3.632880] pi kernel: dwc2 fe980000.usb: DWC OTG Controller
+[    3.632839] pi systemd[1]: Found device dev-disk-by\x2dlabel-writable.device - /dev/disk/by-label/writable.
+[    3.634476] pi kernel: dwc2 fe980000.usb: new USB bus registered, assigned bus number 3
+[    3.635224] pi kernel: dwc2 fe980000.usb: irq 44, io mem 0xfe980000
+[    3.634966] pi systemd[1]: Finished dracut-initqueue.service - dracut initqueue hook.
+[    3.636228] pi kernel: usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    3.636832] pi kernel: usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    3.637460] pi kernel: usb usb3: Product: DWC OTG Controller
+[    3.638379] pi kernel: usb usb3: Manufacturer: Linux 7.0.0-1024-raspi dwc2_hsotg
+[    3.639173] pi kernel: usb usb3: SerialNumber: fe980000.usb
+[    3.639845] pi kernel: hub 3-0:1.0: USB hub found
+[    3.640622] pi kernel: hub 3-0:1.0: 1 port detected
+[    3.668568] pi systemd[1]: Reached target initrd-root-device.target - Initrd Root Device.
+[    3.668877] pi systemd[1]: Reached target remote-fs-pre.target - Preparation for Remote File Systems.
+[    3.669080] pi systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    3.671638] pi systemd[1]: Starting dracut-pre-mount.service - dracut pre-mount hook...
+[    3.714678] pi systemd[1]: Finished dracut-pre-mount.service - dracut pre-mount hook.
+[    3.719075] pi systemd[1]: Starting systemd-fsck-root.service - File System Check on /dev/disk/by-label/writable...
+[    3.791643] pi systemd-fsck[335]: writable: clean, 86781/932880 files, 856609/3758203 blocks
+[    3.811926] pi systemd[1]: Finished systemd-fsck-root.service - File System Check on /dev/disk/by-label/writable.
+[    3.815871] pi systemd[1]: Mounting sysroot.mount - /sysroot...
+[    3.948222] pi kernel: EXT4-fs (mmcblk0p2): mounted filesystem 7c5db047-f0c5-42e3-9fe5-4896426d1be3 ro with ordered data mode. Quota mode: none.
+[    3.951126] pi systemd[1]: Mounted sysroot.mount - /sysroot.
+[    3.951968] pi systemd[1]: Reached target initrd-root-fs.target - Initrd Root File System.
+[    3.954563] pi systemd[1]: Starting initrd-parse-etc.service - Mountpoints Configured in the Real Root...
+[    3.992735] pi systemd[1]: initrd-parse-etc.service: Deactivated successfully.
+[    3.993431] pi systemd[1]: Finished initrd-parse-etc.service - Mountpoints Configured in the Real Root.
+[    3.993834] pi systemd[1]: initrd-parse-etc.service: Triggering OnSuccess= dependencies.
+[    3.994520] pi systemd[1]: Reached target initrd-fs.target - Initrd File Systems.
+[    3.994814] pi systemd[1]: Reached target initrd.target - Initrd Default Target.
+[    3.997460] pi systemd[1]: Starting dracut-mount.service - dracut mount hook...
+[    4.053135] pi systemd[1]: Finished dracut-mount.service - dracut mount hook.
+[    4.057626] pi systemd[1]: Starting dracut-pre-pivot.service - dracut pre-pivot and cleanup hook...
+[    4.131225] pi dracut-pre-pivot[377]: ln: failed to create symbolic link '/sysroot/media/root-ro': Read-only file system
+[    4.158887] pi dracut-pre-pivot[351]: Warning: /lib/modules/7.0.0-1024-raspi exists. To export modules set rd.driver.export=force!
+[    4.170841] pi systemd[1]: Finished dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+[    4.175049] pi systemd[1]: Starting initrd-cleanup.service - Cleaning Up and Shutting Down Daemons...
+[    4.216948] pi systemd[1]: Stopped target network.target - Network.
+[    4.217629] pi systemd[1]: Stopped target timers.target - Timer Units.
+[    4.218074] pi systemd[1]: dracut-pre-pivot.service: Deactivated successfully.
+[    4.218446] pi systemd[1]: Stopped dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+[    4.219202] pi systemd[1]: Stopped target initrd.target - Initrd Default Target.
+[    4.219664] pi systemd[1]: Stopped target basic.target - Basic System.
+[    4.220117] pi systemd[1]: Stopped target initrd-root-device.target - Initrd Root Device.
+[    4.220547] pi systemd[1]: Stopped target initrd-usr-fs.target - Initrd /usr File System.
+[    4.220963] pi systemd[1]: Stopped target paths.target - Path Units.
+[    4.221297] pi systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[    4.222221] pi systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    4.223174] pi systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[    4.223714] pi systemd[1]: Stopped target remote-fs-pre.target - Preparation for Remote File Systems.
+[    4.224224] pi systemd[1]: Stopped target slices.target - Slice Units.
+[    4.224673] pi systemd[1]: Stopped target sockets.target - Socket Units.
+[    4.225131] pi systemd[1]: Stopped target sysinit.target - System Initialization.
+[    4.225593] pi systemd[1]: Stopped target swap.target - Swaps.
+[    4.225947] pi systemd[1]: dracut-mount.service: Deactivated successfully.
+[    4.226359] pi systemd[1]: Stopped dracut-mount.service - dracut mount hook.
+[    4.226963] pi systemd[1]: dracut-pre-mount.service: Deactivated successfully.
+[    4.227340] pi systemd[1]: Stopped dracut-pre-mount.service - dracut pre-mount hook.
+[    4.227919] pi systemd[1]: dracut-initqueue.service: Deactivated successfully.
+[    4.228277] pi systemd[1]: Stopped dracut-initqueue.service - dracut initqueue hook.
+[    4.229426] pi systemd[1]: Stopping systemd-networkd.service - Network Management...
+[    4.229709] pi systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[    4.230111] pi systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    4.230821] pi systemd[1]: Stopped target local-fs.target - Local File Systems.
+[    4.231315] pi systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+[    4.231680] pi systemd[1]: systemd-udev-trigger.service: Deactivated successfully.
+[    4.232060] pi systemd[1]: Stopped systemd-udev-trigger.service - Coldplug All udev Devices.
+[    4.242192] pi systemd[1]: systemd-networkd.service: Deactivated successfully.
+[    4.242867] pi systemd[1]: Stopped systemd-networkd.service - Network Management.
+[    4.246888] pi systemd[1]: initrd-cleanup.service: Deactivated successfully.
+[    4.247581] pi systemd[1]: Finished initrd-cleanup.service - Cleaning Up and Shutting Down Daemons.
+[    4.250973] pi systemd[1]: systemd-networkd-resolve-hook.socket: Deactivated successfully.
+[    4.251400] pi systemd[1]: Closed systemd-networkd-resolve-hook.socket - Network Management Resolve Hook Socket.
+[    4.251760] pi systemd[1]: Stopped target network-pre.target - Preparation for Network.
+[    4.251937] pi systemd[1]: systemd-networkd.socket: Deactivated successfully.
+[    4.252090] pi systemd[1]: Closed systemd-networkd.socket - Network Management Netlink Socket.
+[    4.252339] pi systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[    4.252473] pi systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[    4.252794] pi systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[    4.252897] pi systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[    4.253266] pi systemd[1]: Stopping systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    4.277853] pi systemd[1]: systemd-udevd.service: Deactivated successfully.
+[    4.278733] pi systemd[1]: Stopped systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    4.279194] pi systemd[1]: systemd-udevd.service: Consumed 1.780s CPU time over 1.829s wall clock time, 19.6M memory peak.
+[    4.279914] pi systemd[1]: systemd-udevd-control.socket: Deactivated successfully.
+[    4.280132] pi systemd[1]: Closed systemd-udevd-control.socket - udev Control Socket.
+[    4.280448] pi systemd[1]: dracut-pre-udev.service: Deactivated successfully.
+[    4.280561] pi systemd[1]: Stopped dracut-pre-udev.service - dracut pre-udev hook.
+[    4.280871] pi systemd[1]: dracut-cmdline.service: Deactivated successfully.
+[    4.280974] pi systemd[1]: Stopped dracut-cmdline.service - dracut cmdline hook.
+[    4.281279] pi systemd[1]: dracut-cmdline-ask.service: Deactivated successfully.
+[    4.281382] pi systemd[1]: Stopped dracut-cmdline-ask.service - dracut ask for additional cmdline parameters.
+[    4.284252] pi systemd[1]: Starting initrd-udevadm-cleanup-db.service - Cleanup udev Database...
+[    4.284539] pi systemd[1]: systemd-network-generator.service: Deactivated successfully.
+[    4.284719] pi systemd[1]: Stopped systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[    4.285148] pi systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[    4.285296] pi systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    4.285762] pi systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[    4.285931] pi systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    4.286673] pi systemd[1]: kmod-static-nodes.service: Deactivated successfully.
+[    4.286940] pi systemd[1]: Stopped kmod-static-nodes.service - Create List of Static Device Nodes.
+[    4.320585] pi systemd[1]: initrd-udevadm-cleanup-db.service: Deactivated successfully.
+[    4.321311] pi systemd[1]: Finished initrd-udevadm-cleanup-db.service - Cleanup udev Database.
+[    4.322340] pi systemd[1]: Reached target initrd-switch-root.target - Switch Root.
+[    4.324973] pi systemd[1]: Starting initrd-switch-root.service - Switch Root...
+[    4.370258] pi systemd[1]: Switching root.
+[    4.411321] pi systemd-journald[145]: Journal stopped
+[    6.681379] pi systemd-journald[145]: Received SIGTERM from PID 1 (systemd).
+[    6.681578] pi systemd[1]: systemd 259.5-0ubuntu3.4 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    6.681622] pi systemd[1]: Detected architecture arm64.
+[    6.681663] pi systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    6.681700] pi systemd[1]: /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+[    6.681738] pi systemd[1]: /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+[    6.681774] pi systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[    6.681826] pi systemd[1]: Stopped initrd-switch-root.service - Switch Root.
+[    6.681862] pi systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[    6.681900] pi systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    6.681937] pi systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    6.681972] pi systemd[1]: Created slice system-xfs_scrub.slice - xfs_scrub background service slice.
+[    6.682028] pi systemd[1]: Created slice user.slice - User and Session Slice.
+[    6.682068] pi systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    6.682105] pi systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    6.682150] pi systemd[1]: Expecting device dev-disk-by\x2dlabel-system\x2dboot.device - /dev/disk/by-label/system-boot...
+[    6.682199] pi systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+[    6.682236] pi systemd[1]: Expecting device sys-subsystem-net-devices-wlan0.device - /sys/subsystem/net/devices/wlan0...
+[    6.682271] pi systemd[1]: Reached target imports.target - Image Downloads.
+[    6.682306] pi systemd[1]: Stopped target initrd-switch-root.target - Switch Root.
+[    6.682340] pi systemd[1]: Stopped target initrd-fs.target - Initrd File Systems.
+[    6.682376] pi systemd[1]: Stopped target initrd-root-fs.target - Initrd Root File System.
+[    6.682410] pi systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[    6.682451] pi systemd[1]: Reached target slices.target - Slice Units.
+[    6.682488] pi systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+[    6.682524] pi systemd[1]: Reached target swap.target - Swaps.
+[    6.682559] pi systemd[1]: Reached target time-set.target - System Time Set.
+[    6.682594] pi systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[    6.682630] pi systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[    6.682665] pi systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[    6.682700] pi systemd[1]: Listening on syslog.socket - Syslog Socket.
+[    6.682735] pi systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    6.682777] pi systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    6.682813] pi systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    6.682848] pi systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    6.682883] pi systemd[1]: Listening on systemd-networkd-varlink.socket - Network Management Varlink Socket.
+[    6.682918] pi systemd[1]: Listening on systemd-networkd.socket - Network Management Netlink Socket.
+[    6.682953] pi systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.682989] pi systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.683072] pi systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[    6.683112] pi systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[    6.683157] pi systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    6.683198] pi systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    6.683238] pi systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    6.683280] pi systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    6.683318] pi systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    6.683362] pi systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    6.683399] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[    6.683437] pi systemd[1]: Starting systemd-journald.service - Journal Service...
+[    6.683492] pi systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[    6.683528] pi systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    6.683564] pi systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+[    6.683600] pi systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    6.683636] pi systemd[1]: Starting modprobe@dm_multipath.service - Load Kernel Module dm_multipath...
+[    6.683672] pi systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    6.683707] pi systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    6.683743] pi systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    6.683779] pi systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+[    6.683826] pi systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    6.683863] pi systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    6.683901] pi systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.683936] pi systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.683972] pi systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    6.684035] pi systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.684076] pi systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    6.684114] pi systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    6.684161] pi systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    6.684197] pi systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    6.684232] pi systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    6.684268] pi systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    6.684303] pi systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    6.684338] pi systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    6.684373] pi systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    6.684410] pi systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    6.684453] pi systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    6.684488] pi systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    6.684607] pi systemd-journald[455]: Collecting audit messages is disabled.
+[    6.684668] pi systemd-journald[455]: Journal started
+[    6.684727] pi systemd-journald[455]: Runtime Journal (/run/log/journal/7fbde7f0122e414ba6b603c1e0b514f9) is 8M, max 75.5M, 67.5M free.
+[    6.391589] pi systemd[1]: Queued start job for default target graphical.target.
+[    6.413467] pi systemd[1]: systemd-journald.service: Deactivated successfully.
+[    6.603956] pi systemd-modules-load[463]: Module 'i2c_dev' is built in
+[    6.686912] pi systemd[1]: Started systemd-journald.service - Journal Service.
+[    6.691905] pi keyboard-setup.sh[476]: loadkeys: Unable to open file: /run/tmpkbd.nOd46f: No such file or directory
+[    6.706098] pi kernel: EXT4-fs (mmcblk0p2): re-mounted 7c5db047-f0c5-42e3-9fe5-4896426d1be3 r/w.
+[    6.707752] pi systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    6.713780] pi systemd[1]: Starting cloud-init-main.service - Cloud-init: Single Process...
+[    6.716273] pi kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    6.716454] pi kernel: device-mapper: uevent: version 1.0.3
+[    6.716508] pi kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    6.723091] pi kernel: fuse: init (API version 7.45)
+[    6.730851] pi systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[    6.734463] pi systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[    6.735540] pi systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    6.741460] pi systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    6.741990] pi systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.742210] pi systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.743837] pi systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    6.744806] pi systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    6.748747] pi systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    6.750257] pi systemd[1]: modprobe@dm_multipath.service: Deactivated successfully.
+[    6.755364] pi systemd[1]: Finished modprobe@dm_multipath.service - Load Kernel Module dm_multipath.
+[    6.763446] pi systemd[1]: multipathd.service - Device-Mapper Multipath Device Controller skipped, unmet condition check ConditionKernelCommandLine=!multipath=off
+[    6.816692] pi systemd-journald[455]: Time spent on flushing to /var/log/journal/7fbde7f0122e414ba6b603c1e0b514f9 is 260.955ms for 636 entries.
+[    6.816692] pi systemd-journald[455]: System Journal (/var/log/journal/7fbde7f0122e414ba6b603c1e0b514f9) is 28M, max 1.4G, 1.3G free.
+[    6.894197] pi systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    7.970819] pi systemd-journald[455]: Received client request to flush runtime journal.
+[    6.907085] pi systemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.
+[    7.972843] pi systemd-journald[455]: /var/log/journal/7fbde7f0122e414ba6b603c1e0b514f9/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[    6.921599] pi systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    7.974980] pi systemd-journald[455]: Rotating system journal.
+[    7.065265] pi systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    7.066561] pi systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[    7.071447] pi systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[    7.076200] pi systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    7.123061] pi systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    7.127533] pi systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    7.215347] pi systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    7.255783] pi systemd-udevd[527]: Using default interface naming scheme 'v259'.
+[    7.352954] pi systemd-resolved[524]: Positive Trust Anchors:
+[    7.352997] pi systemd-resolved[524]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[    7.353040] pi systemd-resolved[524]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[    7.353139] pi systemd-resolved[524]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[    7.420879] pi systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    7.452577] pi systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    7.973837] pi systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[    8.050696] pi systemd-resolved[524]: Using system hostname 'pi'.
+[    8.054850] pi systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[    8.055740] pi systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[    8.136732] pi systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    8.361418] pi systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    8.645231] pi (udev-worker)[556]: eth0: Config file /usr/lib/systemd/network/10-raspi-eth0.link is applied to device based on potentially unpredictable interface name.
+[    8.874112] pi systemd[1]: Condition check resulted in dev-ttyS0.device - /dev/ttyS0 being skipped.
+[    9.074894] pi systemd[1]: Condition check resulted in dev-disk-by\x2dlabel-system\x2dboot.device - /dev/disk/by-label/system-boot being skipped.
+[    9.166384] pi systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[    9.168219] pi systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    9.178301] pi systemd[1]: Mounting snap-snapd-27709.mount - Mount unit for snapd, revision 27709...
+[    9.178974] pi systemd[1]: plymouth-start.service - Show Plymouth Boot Screen skipped, unmet condition check ConditionKernelCommandLine=splash
+[    9.179354] pi systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    9.179636] pi systemd[1]: systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch skipped, unmet condition check ConditionPathExists=/run/plymouth/pid
+[    9.179703] pi systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[    9.184476] pi systemd[1]: Starting systemd-fsck@dev-disk-by\x2dlabel-system\x2dboot.service - File System Check on /dev/disk/by-label/system-boot...
+[    9.255087] pi kernel: loop0: detected capacity change from 0 to 88824
+[    9.264084] pi kernel: rpi-gpiomem fe200000.gpiomem: window base 0xfe200000 size 0x00001000
+[    9.267610] pi kernel: rpi-gpiomem fe200000.gpiomem: initialised 1 regions as /dev/gpiomem
+[    9.281259] pi systemd[1]: Reached target usb-gadget.target - Hardware activated USB gadget.
+[    9.307951] pi systemd[1]: Mounted snap-snapd-27709.mount - Mount unit for snapd, revision 27709.
+[    9.312852] pi systemd[1]: Reached target snapd.mounts.target - Mounted snaps.
+[    9.319199] pi kernel: mc: Linux media interface: v0.10
+[    9.356209] pi kernel: videodev: Linux video capture interface: v2.00
+[    9.446089] pi kernel: Bluetooth: Core ver 2.22
+[    9.446376] pi kernel: NET: Registered PF_BLUETOOTH protocol family
+[    9.446476] pi kernel: Bluetooth: HCI device and connection manager initialized
+[    9.446564] pi kernel: Bluetooth: HCI socket layer initialized
+[    9.446627] pi kernel: Bluetooth: L2CAP socket layer initialized
+[    9.446695] pi kernel: Bluetooth: SCO socket layer initialized
+[    9.502065] pi kernel: bcm2835_vc_sm_cma_probe: Videocore shared memory driver
+[    9.557114] pi kernel: Bluetooth: HCI UART driver ver 2.3
+[    9.557370] pi kernel: Bluetooth: HCI UART protocol H4 registered
+[    9.557459] pi kernel: Bluetooth: HCI UART protocol BCSP registered
+[    9.557537] pi kernel: Bluetooth: HCI UART protocol LL registered
+[    9.557599] pi kernel: Bluetooth: HCI UART protocol ATH3K registered
+[    9.563175] pi kernel: Bluetooth: HCI UART protocol Three-wire (H5) registered
+[    9.563386] pi kernel: Bluetooth: HCI UART protocol Intel registered
+[    9.563464] pi kernel: Bluetooth: HCI UART protocol Broadcom registered
+[    9.563907] pi kernel: Bluetooth: HCI UART protocol QCA registered
+[    9.563982] pi kernel: Bluetooth: HCI UART protocol AG6XX registered
+[    9.564082] pi kernel: Bluetooth: HCI UART protocol Marvell registered
+[    9.564144] pi kernel: Bluetooth: HCI UART protocol AML registered
+[    9.565090] pi kernel: hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    9.580103] pi kernel: hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[    9.585072] pi kernel: bcm2835_codec: module is from the staging directory, the quality is unknown, you have been warned.
+[    9.585278] pi kernel: bcm2835_codec: module verification failed: signature and/or required key missing - tainting kernel
+[    9.585344] pi kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    9.585408] pi kernel: bcm2835-isp bcm2835-isp: Device node output[0] registered as /dev/video13
+[    9.585463] pi kernel: Loaded X.509 cert 'benh@debian.org: 577e021cb980e0e820821ba7b54b4961b8b4fadf'
+[    9.585522] pi kernel: Loaded X.509 cert 'romain.perier@gmail.com: 3abbc6ec146e09d1b6016ab9d6cf71dd233f0328'
+[    9.585579] pi kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    9.585624] pi kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    9.585710] pi kernel: bcm2835-isp bcm2835-isp: Device node capture[0] registered as /dev/video14
+[    9.585751] pi kernel: bcm2835_v4l2: module is from the staging directory, the quality is unknown, you have been warned.
+[    9.618181] pi kernel: bcm2835-isp bcm2835-isp: Device node capture[1] registered as /dev/video15
+[    9.622046] pi kernel: v3d fec00000.v3d: [drm] Using Transparent Hugepages
+[    9.650045] pi kernel: bcm2835-codec bcm2835-codec: Device registered as /dev/video10
+[    9.650449] pi kernel: bcm2835-codec bcm2835-codec: Loaded V4L2 decode
+[    9.650554] pi kernel: bcm2835-isp bcm2835-isp: Device node stats[2] registered as /dev/video16
+[    9.650623] pi kernel: bcm2835-isp bcm2835-isp: Register output node 0 with media controller
+[    9.650690] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 1 with media controller
+[    9.650789] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 2 with media controller
+[    9.650850] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 3 with media controller
+[    9.652118] pi kernel: rpi-hevc-dec feb00000.codec: Device registered as /dev/video19
+[    9.659113] pi kernel: bcm2835-codec bcm2835-codec: Device registered as /dev/video11
+[    9.659294] pi kernel: bcm2835-codec bcm2835-codec: Loaded V4L2 encode
+[    9.661135] pi kernel: [drm] Initialized v3d 1.0.0 for fec00000.v3d on minor 0
+[    9.663062] pi kernel: bcm2835-isp bcm2835-isp: Device node output[0] registered as /dev/video20
+[    9.672203] pi kernel: bcm2835-codec bcm2835-codec: Device registered as /dev/video12
+[    9.672640] pi kernel: bcm2835-codec bcm2835-codec: Loaded V4L2 isp
+[    9.676059] pi kernel: bcm2835-isp bcm2835-isp: Device node capture[0] registered as /dev/video21
+[    9.677082] pi kernel: bcm2835-isp bcm2835-isp: Device node capture[1] registered as /dev/video22
+[    9.677307] pi kernel: bcm2835-isp bcm2835-isp: Device node stats[2] registered as /dev/video23
+[    9.677381] pi kernel: bcm2835-isp bcm2835-isp: Register output node 0 with media controller
+[    9.677434] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 1 with media controller
+[    9.677484] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 2 with media controller
+[    9.677556] pi kernel: bcm2835-isp bcm2835-isp: Register capture node 3 with media controller
+[    9.678054] pi kernel: bcm2835-isp bcm2835-isp: Loaded V4L2 bcm2835-isp
+[    9.680665] pi kernel: bcm2835-codec bcm2835-codec: Device registered as /dev/video18
+[    9.680868] pi kernel: bcm2835-codec bcm2835-codec: Loaded V4L2 image_fx
+[    9.683049] pi kernel: bcm2835-codec bcm2835-codec: Device registered as /dev/video31
+[    9.683215] pi kernel: bcm2835-codec bcm2835-codec: Loaded V4L2 encode_image
+[    9.816228] pi systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[    9.822131] pi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+[    9.932290] pi kernel: snd_bcm2835: module is from the staging directory, the quality is unknown, you have been warned.
+[    9.932921] pi systemd[1]: Reached target bluetooth.target - Bluetooth Support.
+[    9.934647] pi kernel: Bluetooth: hci0: BCM: chip id 107
+[    9.935180] pi kernel: Bluetooth: hci0: BCM: features 0x2f
+[    9.940055] pi kernel: Bluetooth: hci0: BCM4345C0
+[    9.940295] pi kernel: Bluetooth: hci0: BCM4345C0 (003.001.025) build 0000
+[    9.959634] pi kernel: Bluetooth: hci0: BCM4345C0 'brcm/BCM4345C0.raspberrypi,4-model-b.hcd' Patch
+[    9.959528] pi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+[    9.983073] pi kernel: bcm2835-audio bcm2835-audio: card created with 8 channels
+[   10.047059] pi kernel: brcmfmac: F1 signature read @0x18000000=0x15264345
+[   10.054066] pi kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43455-sdio for chip BCM4345/6
+[   10.055243] pi kernel: usbcore: registered new interface driver brcmfmac
+[   10.061850] pi systemd[1]: Reached target sound.target - Sound Card.
+[   10.212194] pi kernel: vc4-drm gpu: bound fe400000.hvs (ops vc4_hvs_ops [vc4])
+[   10.216128] pi kernel: Registered IR keymap rc-cec
+[   10.216412] pi kernel: rc rc0: vc4-hdmi-0 as /devices/platform/soc/fef00700.hdmi/rc/rc0
+[   10.218286] pi kernel: input: vc4-hdmi-0 as /devices/platform/soc/fef00700.hdmi/rc/rc0/input0
+[   10.221232] pi kernel: input: vc4-hdmi-0 HDMI Jack as /devices/platform/soc/fef00700.hdmi/sound/card1/input1
+[   10.226136] pi kernel: vc4-drm gpu: bound fef00700.hdmi (ops vc4_hdmi_ops [vc4])
+[   10.230155] pi kernel: Registered IR keymap rc-cec
+[   10.230375] pi kernel: rc rc1: vc4-hdmi-1 as /devices/platform/soc/fef05700.hdmi/rc/rc1
+[   10.231601] pi kernel: input: vc4-hdmi-1 as /devices/platform/soc/fef05700.hdmi/rc/rc1/input2
+[   10.237755] pi systemd-fsck[596]: fsck.fat 4.2 (2021-01-31)
+[   10.237755] pi systemd-fsck[596]: /dev/mmcblk0p1: 838 files, 440562/1032408 clusters
+[   10.239041] pi kernel: input: vc4-hdmi-1 HDMI Jack as /devices/platform/soc/fef05700.hdmi/sound/card2/input3
+[   10.244360] pi kernel: vc4-drm gpu: bound fef05700.hdmi (ops vc4_hdmi_ops [vc4])
+[   10.246424] pi kernel: vc4-drm gpu: bound fe004000.txp (ops vc4_txp_ops [vc4])
+[   10.244383] pi systemd[1]: Finished systemd-fsck@dev-disk-by\x2dlabel-system\x2dboot.service - File System Check on /dev/disk/by-label/system-boot.
+[   10.250578] pi kernel: vc4-drm gpu: bound fe206000.pixelvalve (ops vc4_crtc_ops [vc4])
+[   10.251474] pi kernel: vc4-drm gpu: bound fe207000.pixelvalve (ops vc4_crtc_ops [vc4])
+[   10.252555] pi kernel: vc4-drm gpu: bound fe20a000.pixelvalve (ops vc4_crtc_ops [vc4])
+[   10.253708] pi kernel: vc4-drm gpu: bound fe216000.pixelvalve (ops vc4_crtc_ops [vc4])
+[   10.254616] pi kernel: vc4-drm gpu: bound fec12000.pixelvalve (ops vc4_crtc_ops [vc4])
+[   10.256637] pi kernel: [drm] Initialized vc4 0.0.0 for gpu on minor 1
+[   10.257219] pi systemd[1]: Mounting boot-firmware.mount - /boot/firmware...
+[   10.259677] pi kernel: vc4-drm gpu: [drm] Cannot find any crtc or sizes
+[   10.268109] pi kernel: vc4-drm gpu: [drm] Cannot find any crtc or sizes
+[   10.269148] pi kernel: vc4-drm gpu: [drm] Cannot find any crtc or sizes
+[   10.307569] pi systemd[1]: Mounted boot-firmware.mount - /boot/firmware.
+[   10.311305] pi systemd[1]: Reached target local-fs.target - Local File Systems.
+[   10.317579] pi systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[   10.325202] pi systemd[1]: Starting apparmor.service - Load AppArmor profiles...
+[   10.333846] pi systemd[1]: Starting console-setup.service - Set console font and keymap...
+[   10.345656] pi systemd[1]: Starting finalrd.service - Create final runtime dir for shutdown pivot root...
+[   10.360122] pi systemd[1]: Starting netplan-configure.service - Netplan Backend Configuration...
+[   10.363368] pi kernel: brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[   10.366538] pi kernel: brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4345/6 wl0: Aug 29 2023 01:47:08 version 7.45.265 (28bca26 CY) FWID 01-b677b91b
+[   10.411762] pi systemd[1]: Starting piboot-try-reboot.service - Test and switch Raspberry Pi boot assets written by flash-kernel...
+[   10.417595] pi systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   10.430863] pi apparmor.systemd[660]: Restarting AppArmor
+[   10.432471] pi systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[   10.438111] pi systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[   10.444104] pi systemd[1]: Starting ufw.service - Uncomplicated firewall...
+[   10.454418] pi systemd[1]: Finished finalrd.service - Create final runtime dir for shutdown pivot root.
+[   10.482393] pi apparmor.systemd[660]: Reloading AppArmor profiles
+[   10.507687] pi systemd[1]: proc-sys-fs-binfmt_misc.automount: Got automount request for /proc/sys/fs/binfmt_misc, triggered by 673 (systemd-binfmt)
+[   10.512666] pi systemd[1]: Finished ufw.service - Uncomplicated firewall.
+[   10.523606] pi systemd[1]: Mounting proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System...
+[   10.588519] pi systemd[1]: Mounted proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System.
+[   10.610074] pi systemd[1]: Found device sys-subsystem-net-devices-wlan0.device - /sys/subsystem/net/devices/wlan0.
+[   10.611753] pi systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[   10.633229] pi systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   10.801487] pi kernel: Bluetooth: hci0: BCM: features 0x2f
+[   10.803199] pi kernel: Bluetooth: hci0: BCM43455 37.4MHz Raspberry Pi 3+-0190
+[   10.803460] pi kernel: Bluetooth: hci0: BCM4345C0 (003.001.025) build 0382
+[   10.803536] pi kernel: audit: type=1400 audit(1785185051.409:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="1password" pid=726 comm="apparmor_parser"
+[   10.808492] pi systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[   10.811051] pi kernel: audit: type=1400 audit(1785185051.412:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=729 comm="apparmor_parser"
+[   10.811243] pi kernel: audit: type=1400 audit(1785185051.415:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=727 comm="apparmor_parser"
+[   10.816613] pi kernel: audit: type=1400 audit(1785185051.416:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name=4D6F6E676F444220436F6D70617373 pid=728 comm="apparmor_parser"
+[   10.817659] pi systemd[1]: ldconfig.service - Rebuild Dynamic Linker Cache skipped, no trigger condition checks were met.
+[   10.818347] pi systemd[1]: systemd-firstboot.service - Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[   10.818457] pi systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   10.818818] pi systemd[1]: systemd-journal-catalog-update.service - Rebuild Journal Catalog skipped, unmet condition check ConditionNeedsUpdate=/var
+[   10.819053] pi systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[   10.820154] pi systemd[1]: systemd-update-done.service - Update is Completed skipped, no trigger condition checks were met.
+[   10.833915] pi kernel: audit: type=1400 audit(1785185051.439:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="balena-etcher" pid=739 comm="apparmor_parser"
+[   10.890880] pi systemd[1]: Finished netplan-configure.service - Netplan Backend Configuration.
+[   10.894585] pi systemd[1]: piboot-try-reboot.service: Deactivated successfully.
+[   10.896326] pi systemd[1]: Finished piboot-try-reboot.service - Test and switch Raspberry Pi boot assets written by flash-kernel.
+[   10.909870] pi systemd[1]: Started netplan-wpa-wlan0.service - WPA supplicant for netplan wlan0.
+[   10.964221] pi (udev-worker)[731]: eth0: Config file /usr/lib/systemd/network/10-raspi-eth0.link is applied to device based on potentially unpredictable interface name.
+[   11.022053] pi kernel: audit: type=1400 audit(1785185051.626:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="babeld" pid=738 comm="apparmor_parser"
+[   11.089470] pi kernel: audit: type=1400 audit(1785185051.695:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="bfdd" pid=743 comm="apparmor_parser"
+[   11.092652] pi wpa_supplicant[746]: Successfully initialized wpa_supplicant
+[   11.120102] pi kernel: audit: type=1400 audit(1785185051.725:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="brave" pid=755 comm="apparmor_parser"
+[   11.139308] pi kernel: audit: type=1400 audit(1785185051.745:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="buildah" pid=756 comm="apparmor_parser"
+[   11.242109] pi kernel: audit: type=1400 audit(1785185051.848:11): apparmor="STATUS" operation="profile_load" profile="unconfined" name="bgpd" pid=754 comm="apparmor_parser"
+[   11.275084] pi kernel: brcmfmac: brcmf_cfg80211_set_power_mgmt: power save enabled
+[   11.331120] pi kernel: ieee80211 phy0: brcmf_cfg80211_reg_notifier: Firmware rejected country setting
+[   11.482181] pi wpa_supplicant[746]: nl80211: kernel reports: Registration to specific type not supported
+[   11.520117] pi wpa_supplicant[746]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=USER type=COUNTRY alpha2=ID
+[   11.690897] pi systemd[1]: Started cloud-init-main.service - Cloud-init: Single Process.
+[   15.315157] pi console-setup.sh[1026]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.343147] pi console-setup.sh[1029]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.375863] pi console-setup.sh[1032]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.406652] pi console-setup.sh[1035]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.421445] pi console-setup.sh[1038]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.446782] pi console-setup.sh[1041]: setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version
+[   15.503803] pi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+[   15.752183] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0x100c fail, reason -52
+[   15.760058] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0x100d fail, reason -52
+[   15.768065] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0xd022 fail, reason -52
+[   15.901107] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0xd026 fail, reason -52
+[   15.982104] pi kernel: kauditd_printk_skb: 134 callbacks suppressed
+[   15.982386] pi kernel: audit: type=1400 audit(1785185056.587:146): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/bin/man" pid=1062 comm="apparmor_parser"
+[   15.982574] pi kernel: audit: type=1400 audit(1785185056.589:147): apparmor="STATUS" operation="profile_load" profile="unconfined" name="man_filter" pid=1062 comm="apparmor_parser"
+[   15.987137] pi kernel: audit: type=1400 audit(1785185056.592:148): apparmor="STATUS" operation="profile_load" profile="unconfined" name="man_groff" pid=1062 comm="apparmor_parser"
+[   16.052947] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0xd02a fail, reason -52
+[   16.194790] pi kernel: brcmfmac: brcmf_set_channel: set chanspec 0xd02e fail, reason -52
+[   16.641161] pi kernel: audit: type=1400 audit(1785185057.247:149): apparmor="STATUS" operation="profile_load" profile="unconfined" name="tcpdump" pid=1063 comm="apparmor_parser"
+[   16.893408] pi kernel: audit: type=1400 audit(1785185057.498:150): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1064 comm="apparmor_parser"
+[   17.185748] pi kernel: audit: type=1400 audit(1785185057.790:151): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/sbin/chronyd" pid=1065 comm="apparmor_parser"
+[   17.205225] pi kernel: audit: type=1400 audit(1785185057.810:152): apparmor="STATUS" operation="profile_load" profile="unconfined" name="uwsgi-core" pid=1067 comm="apparmor_parser"
+[   17.230072] pi kernel: audit: type=1400 audit(1785185057.835:153): apparmor="STATUS" operation="profile_load" profile="unconfined" name="vdens" pid=1068 comm="apparmor_parser"
+[   17.245102] pi kernel: audit: type=1400 audit(1785185057.850:154): apparmor="STATUS" operation="profile_load" profile="unconfined" name="rsyslogd" pid=1066 comm="apparmor_parser"
+[   17.250089] pi kernel: audit: type=1400 audit(1785185057.856:155): apparmor="STATUS" operation="profile_load" profile="unconfined" name="virtiofsd" pid=1069 comm="apparmor_parser"
+[   17.369051] pi wpa_supplicant[746]: wlan0: Trying to associate with SSID 'cyberlegion'
+[   17.515286] pi wpa_supplicant[746]: wlan0: Associated with 58:04:4f:3f:d8:15
+[   17.515286] pi wpa_supplicant[746]: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+[   17.541145] pi wpa_supplicant[746]: wlan0: WPA: Key negotiation completed with 58:04:4f:3f:d8:15 [PTK=CCMP GTK=TKIP]
+[   17.541145] pi wpa_supplicant[746]: wlan0: CTRL-EVENT-CONNECTED - Connection to 58:04:4f:3f:d8:15 completed [id=0 id_str=]
+[   17.754361] pi systemd[1]: Finished console-setup.service - Set console font and keymap.
+[   18.295104] pi systemd[1]: Finished apparmor.service - Load AppArmor profiles.
+[   18.307967] pi systemd[1]: Starting snapd.apparmor.service - Load AppArmor profiles managed internally by snapd...
+[   18.308328] pi systemd[1]: vgauth.service - Authentication service for virtual machines hosted on VMware skipped, unmet condition check ConditionVirtualization=vmware
+[   18.308401] pi systemd[1]: open-vm-tools.service - Service for virtual machines hosted on VMware skipped, unmet condition check ConditionVirtualization=vmware
+[   18.312834] pi systemd[1]: Starting cloud-init-local.service - Cloud-init: Local Stage (pre-network)...
+[   18.440614] pi snapd-apparmor[1085]: main.go:146: Loading profiles [/var/lib/snapd/apparmor/profiles/snap-confine.snapd.27709]
+[   18.507799] pi cloud-init[1102]: Cloud-init v. 26.2-0ubuntu1~26.04.2 running 'init-local' at Mon, 27 Jul 2026 20:44:19 +0000. Up 18.43 seconds.
+[   18.855264] pi sh[1089]: Completed socket interaction for boot stage local
+[   18.860030] pi systemd[1]: Finished cloud-init-local.service - Cloud-init: Local Stage (pre-network).
+[   18.861490] pi systemd[1]: Reached target network-pre.target - Preparation for Network.
+[   18.862633] pi systemd[1]: Listening on systemd-networkd-resolve-hook.socket - Network Management Resolve Hook Socket.
+[   18.867437] pi systemd[1]: Starting cloud-init-network.service - Cloud-init: Network Stage...
+[   18.876178] pi systemd[1]: Starting systemd-networkd.service - Network Management...
+[   18.894570] pi systemd[1]: Finished snapd.apparmor.service - Load AppArmor profiles managed internally by snapd.
+[   19.003419] pi cloud-init[1102]: Cloud-init v. 26.2-0ubuntu1~26.04.2 running 'init' at Mon, 27 Jul 2026 20:44:19 +0000. Up 18.95 seconds.
+[   19.058221] pi systemd-networkd[1112]: lo: Link UP
+[   19.058249] pi systemd-networkd[1112]: lo: Gained carrier
+[   19.058292] pi systemd-networkd[1112]: eth0: Link UP
+[   19.058336] pi systemd-networkd[1112]: wlan0: Link UP
+[   19.058350] pi systemd-networkd[1112]: wlan0: Gained carrier
+[   19.068121] pi systemd-networkd[1112]: wlan0: Connected WiFi access point: cyberlegion (58:04:4f:3f:d8:15)
+[   19.071469] pi cloud-init[1102]: ci-info: +++++++++++++++++++++++++++++++++++++Net device info+++++++++++++++++++++++++++++++++++++
+[   19.071469] pi cloud-init[1102]: ci-info: +--------+-------+------------------------------+-----------+-------+-------------------+
+[   19.071469] pi cloud-init[1102]: ci-info: | Device |   Up  |           Address            |    Mask   | Scope |     Hw-Address    |
+[   19.071469] pi cloud-init[1102]: ci-info: +--------+-------+------------------------------+-----------+-------+-------------------+
+[   19.071469] pi cloud-init[1102]: ci-info: |  eth0  | False |              .               |     .     |   .   | dc:a6:32:11:e6:35 |
+[   19.071469] pi cloud-init[1102]: ci-info: |   lo   |  True |          127.0.0.1           | 255.0.0.0 |  host |         .         |
+[   19.071469] pi cloud-init[1102]: ci-info: |   lo   |  True |           ::1/128            |     .     |  host |         .         |
+[   19.071469] pi cloud-init[1102]: ci-info: | wlan0  |  True | fe80::dea6:32ff:fe11:e636/64 |     .     |  link | dc:a6:32:11:e6:36 |
+[   19.071469] pi cloud-init[1102]: ci-info: +--------+-------+------------------------------+-----------+-------+-------------------+
+[   19.071469] pi cloud-init[1102]: ci-info: +++++++++++++++++++Route IPv6 info+++++++++++++++++++
+[   19.071469] pi cloud-init[1102]: ci-info: +-------+-------------+---------+-----------+-------+
+[   19.071469] pi cloud-init[1102]: ci-info: | Route | Destination | Gateway | Interface | Flags |
+[   19.071469] pi cloud-init[1102]: ci-info: +-------+-------------+---------+-----------+-------+
+[   19.071469] pi cloud-init[1102]: ci-info: |   0   |  fe80::/64  |    ::   |   wlan0   |   U   |
+[   19.071469] pi cloud-init[1102]: ci-info: |   2   |  multicast  |    ::   |   wlan0   |   U   |
+[   19.071469] pi cloud-init[1102]: ci-info: +-------+-------------+---------+-----------+-------+
+[   19.106738] pi systemd-networkd[1112]: wlan0: Link DOWN
+[   19.106741] pi systemd[1]: Started systemd-networkd.service - Network Management.
+[   19.106784] pi systemd-networkd[1112]: wlan0: Lost carrier
+[   19.107990] pi systemd-networkd[1112]: wlan0: Link UP
+[   19.109611] pi systemd-networkd[1112]: wlan0: Gained carrier
+[   19.110641] pi systemd-networkd[1112]: wlan0: Configuring with /run/systemd/network/10-netplan-wlan0.network.
+[   19.111631] pi systemd[1]: Starting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+[   19.125386] pi systemd-networkd[1112]: eth0: Found matching .network file, based on potentially unpredictable interface name: /run/systemd/network/10-netplan-eth0.network
+[   19.125422] pi systemd-networkd[1112]: eth0: Configuring with /run/systemd/network/10-netplan-eth0.network.
+[   19.160682] pi systemd[1]: Finished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+[   19.299257] pi systemd-networkd[1112]: wlan0: DHCPv4 address 10.42.0.226/24, gateway 10.42.0.1 acquired from 10.42.0.1
+[   19.423312] pi systemd-networkd[1112]: wlan0: Gained IPv6LL
+[   19.672133] pi systemd[1]: Finished cloud-init-network.service - Cloud-init: Network Stage.
+[   19.673153] pi systemd[1]: Reached target cloud-config.target - Cloud-config availability.
+[   19.673489] pi systemd[1]: Reached target sysinit.target - System Initialization.
+[   19.673841] pi systemd[1]: apport-autoreport.path - Process error reports when automatic reporting is enabled (file watch) skipped, unmet condition check ConditionPathExists=/var/lib/apport/autoreport
+[   19.673907] pi systemd[1]: apport-autoreport.timer - Process error reports when automatic reporting is enabled (timer based) skipped, unmet condition check ConditionPathExists=/var/lib/apport/autoreport
+[   19.674651] pi systemd[1]: apt-daily.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.674825] pi systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[   19.675159] pi systemd[1]: apt-daily-upgrade.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.675272] pi systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[   19.675523] pi systemd[1]: dpkg-db-backup.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.675657] pi systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[   19.675872] pi systemd[1]: e2scrub_all.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.676157] pi systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[   19.676454] pi systemd[1]: fstrim.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.676753] pi systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[   19.677019] pi systemd[1]: fwupd-refresh.timer: Not using persistent file timestamp Tue 2026-12-01 11:13:14 WIB as it is in the future.
+[   19.677165] pi systemd[1]: Started fwupd-refresh.timer - Refresh fwupd metadata regularly.
+[   19.677399] pi systemd[1]: logrotate.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.677527] pi systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[   19.677737] pi systemd[1]: man-db.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.677868] pi systemd[1]: Started man-db.timer - Daily man-db regeneration.
+[   19.678089] pi systemd[1]: motd-news.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.678234] pi systemd[1]: Started motd-news.timer - Message of the Day.
+[   19.678637] pi systemd[1]: snapd.snap-repair.timer - Timer to automatically fetch and run repair assertions skipped, no trigger condition checks were met.
+[   19.678787] pi systemd[1]: Started sysstat-collect.timer - Run system activity accounting tool every 10 minutes.
+[   19.679121] pi systemd[1]: Started sysstat-rotate.timer - Rotate daily system activity data file at midnight.
+[   19.679430] pi systemd[1]: Started sysstat-summary.timer - Generate summary of yesterday's process accounting.
+[   19.679630] pi systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[   19.680316] pi systemd[1]: ua-timer.timer - Ubuntu Pro Timer for running repeated jobs skipped, unmet condition check ConditionPathExists=/var/lib/ubuntu-advantage/private/machine-token.json
+[   19.680501] pi systemd[1]: xfs_scrub_all.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   19.680768] pi systemd[1]: Started xfs_scrub_all.timer - Periodic XFS Online Metadata Check for All Filesystems.
+[   19.681045] pi systemd[1]: Reached target paths.target - Path Units.
+[   19.681258] pi systemd[1]: apport-forward.socket - Unix socket for apport crash forwarding skipped, unmet condition check ConditionVirtualization=container
+[   19.681614] pi systemd[1]: Listening on cloud-init-hotplugd.socket - cloud-init hotplug hook socket.
+[   19.682161] pi systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[   19.682658] pi systemd[1]: Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+[   19.688825] pi systemd[1]: Starting lxd-installer.socket - Helper to install lxd snap on demand...
+[   19.694881] pi systemd[1]: Listening on polkit-agent-helper.socket - Authorization Manager Agent Helper.
+[   19.698543] pi systemd[1]: Starting snapd.socket - Socket activation for snappy daemon...
+[   19.706649] pi systemd[1]: Listening on ssh.socket - OpenBSD Secure Shell server socket.
+[   19.710558] pi systemd[1]: Listening on sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[   19.711126] pi systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   19.711544] pi systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[   19.712057] pi systemd[1]: Listening on uuidd.socket - UUID daemon activation socket.
+[   19.712661] pi systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[   19.715333] pi systemd[1]: Listening on lxd-installer.socket - Helper to install lxd snap on demand.
+[   19.715913] pi systemd[1]: Listening on snapd.socket - Socket activation for snappy daemon.
+[   19.716499] pi systemd[1]: Reached target sockets.target - Socket Units.
+[   19.716733] pi systemd[1]: Reached target basic.target - Basic System.
+[   19.726048] pi systemd[1]: Starting chrony.service - chrony, an NTP client/server...
+[   19.730756] pi systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[   19.736095] pi systemd[1]: Started dmesg.service - Save initial kernel messages after boot.
+[   19.742079] pi systemd[1]: Starting dracut-shutdown.service - Restore /run/initramfs on shutdown...
+[   19.749425] pi systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+[   19.750453] pi systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[   19.766380] pi systemd[1]: Starting networkd-dispatcher.service - Dispatcher daemon for systemd-networkd...
+[   19.772782] pi systemd[1]: Starting piboot-try-validate.service - Test and switch Raspberry Pi boot assets written by flash-kernel...
+[   19.782419] pi systemd[1]: Starting polkit.service - Authorization Manager...
+[   19.787358] pi systemd[1]: Starting rpi-eeprom-update.service - Check for Raspberry Pi EEPROM updates...
+[   19.794202] pi systemd[1]: Starting rsyslog.service - System Logging Service...
+[   19.795396] pi systemd[1]: secureboot-db.service - Secure Boot updates for DB and DBX skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/db-d719b2cb-3d3a-4596-a3bc-dad00e67656f
+[   19.795860] pi systemd[1]: snapd.core-fixup.service - Automatically repair incorrect owner/permissions on core devices skipped, no trigger condition checks were met.
+[   19.796272] pi systemd[1]: snapd.recovery-chooser-trigger.service - Wait for the Ubuntu Core chooser trigger skipped, unmet condition check ConditionKernelCommandLine=snapd_recovery_mode
+[   19.796380] pi systemd[1]: Reached target getty-pre.target - Preparation for Logins.
+[   19.806059] pi systemd[1]: Starting snapd.seeded.service - Wait until snapd is fully seeded...
+[   19.816903] pi systemd[1]: Starting snapd.service - Snap Daemon...
+[   19.818334] pi systemd[1]: sshd-keygen.service - Generate sshd host keys on first boot skipped, unmet condition check ConditionFirstBoot=yes
+[   19.827323] pi systemd[1]: Starting sysstat.service - Resets System Activity Logs...
+[   19.850491] pi systemd[1]: Starting systemd-logind.service - User Login Management...
+[   19.850971] pi systemd[1]: ua-reboot-cmds.service - Ubuntu Pro reboot cmds skipped, unmet condition check ConditionPathExists=/var/lib/ubuntu-advantage/private/machine-token.json
+[   19.860125] pi systemd[1]: Starting udisks2.service - Disk Manager...
+[   19.869234] pi systemd[1]: Finished dracut-shutdown.service - Restore /run/initramfs on shutdown.
+[   20.088679] pi systemd[1]: Finished sysstat.service - Resets System Activity Logs.
+[   20.171849] pi piboot-try[1160]: Switched new boot assets to current successfully
+[   20.178765] pi systemd[1]: piboot-try-validate.service: Deactivated successfully.
+[   20.180825] pi systemd[1]: Finished piboot-try-validate.service - Test and switch Raspberry Pi boot assets written by flash-kernel.
+[   20.292047] pi systemd-logind[1170]: New seat seat0.
+[   20.311827] pi systemd-logind[1170]: Watching system buttons on /dev/input/event0 (vc4-hdmi-0)
+[   20.313806] pi systemd-logind[1170]: Watching system buttons on /dev/input/event2 (vc4-hdmi-1)
+[   20.317615] pi systemd[1]: Started systemd-logind.service - User Login Management.
+[   20.361355] pi polkitd[1161]: Started polkitd version 127
+[   20.665764] pi dbus-daemon[1155]: [system] AppArmor D-Bus mediation is enabled
+[   20.666378] pi systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[   20.700975] pi dbus-daemon[1155]: [system] Activating systemd to hand-off: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.2' (uid=998 pid=1112 comm="/usr/lib/systemd/systemd-networkd" label="unconfined")
+[   20.701830] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.systemd1'
+[   20.706430] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[   20.713776] pi systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[   20.719421] pi systemd[1]: Starting wpa_supplicant.service - WPA supplicant...
+[   20.725880] pi chronyd[1224]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+[   20.751939] pi rsyslogd[1227]: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.2512.0]
+[   20.751993] pi rsyslogd[1227]: rsyslogd's groupid changed to 103
+[   20.752889] pi systemd[1]: Started rsyslog.service - System Logging Service.
+[   20.752044] pi rsyslogd[1227]: rsyslogd's userid changed to 101
+[   20.756367] pi rsyslogd[1227]: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="1227" x-info="https://www.rsyslog.com"] start
+[   20.765320] pi systemd[1]: Started wpa_supplicant.service - WPA supplicant.
+[   20.764568] pi wpa_supplicant[1270]: Successfully initialized wpa_supplicant
+[   20.766813] pi systemd[1]: Reached target network.target - Network.
+[   20.817841] pi chronyd[1224]: Loaded 0 symmetric keys
+[   20.769706] pi systemd[1]: Reached target network-online.target - Network is Online.
+[   20.770546] pi systemd[1]: Started update-notifier-download.timer - Download data for packages that failed at package install time.
+[   20.771301] pi systemd[1]: update-notifier-motd.timer: Not using persistent file timestamp Tue 2026-12-01 10:40:53 WIB as it is in the future.
+[   20.771860] pi systemd[1]: Started update-notifier-motd.timer - Check to see whether there is a new version of Ubuntu available.
+[   20.772644] pi systemd[1]: Reached target timers.target - Timer Units.
+[   20.779354] pi systemd[1]: Starting cloud-config.service - Cloud-init: Config Stage...
+[   20.779893] pi systemd[1]: netplan-regdom.service - Netplan regulatory-domain configuration skipped, unmet condition check ConditionFileIsExecutable=/usr/sbin/iw
+[   20.800217] pi systemd[1]: open-iscsi.service - Login to default iSCSI targets skipped, no trigger condition checks were met.
+[   20.800874] pi systemd[1]: Reached target remote-fs-pre.target - Preparation for Remote File Systems.
+[   20.801616] pi systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   20.807218] pi systemd[1]: Starting apport.service - automatic crash report generation...
+[   20.813655] pi systemd[1]: Starting blk-availability.service - Availability of block devices...
+[   20.836463] pi chronyd[1224]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
+[   20.842701] pi systemd[1]: Started cron.service - Regular background program processing daemon.
+[   20.851612] pi systemd[1]: Starting multipathd-queueing.service - Enable queuing for multipath maps...
+[   20.861554] pi chronyd[1224]: Frequency 18.927 +/- 3.499 ppm read from /var/lib/chrony/chrony.drift
+[   20.869863] pi chronyd[1224]: Loaded seccomp filter (level 1)
+[   20.881123] pi (cron)[1286]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+[   20.899690] pi systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+[   20.900196] pi systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+[   20.907768] pi systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[   20.909560] pi systemd[1]: ubuntu-advantage.service - Ubuntu Pro Background Auto Attach skipped, no trigger condition checks were met.
+[   20.920755] pi systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[   20.927365] pi chronyd[1224]: Added pool 1.ntp.ubuntu.com
+[   20.933889] pi systemd[1]: Started chrony.service - chrony, an NTP client/server.
+[   20.927514] pi chronyd[1224]: Added pool 2.ntp.ubuntu.com
+[   20.937603] pi systemd[1]: Finished blk-availability.service - Availability of block devices.
+[   20.927599] pi chronyd[1224]: Added pool 3.ntp.ubuntu.com
+[   20.940932] pi systemd[1]: Finished multipathd-queueing.service - Enable queuing for multipath maps.
+[   20.927703] pi chronyd[1224]: Added pool 4.ntp.ubuntu.com
+[   20.927790] pi chronyd[1224]: Added pool ntp-bootstrap.ubuntu.com
+[   20.933544] pi cron[1286]: (CRON) INFO (pidfile fd = 3)
+[   20.959859] pi systemd[1]: Started polkit.service - Authorization Manager.
+[   20.971715] pi systemd[1]: Starting ModemManager.service - Modem Manager...
+[   20.994862] pi cron[1286]: (CRON) INFO (Running @reboot jobs)
+[   21.004426] pi systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[   21.052604] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.hostname1'
+[   21.084742] pi systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   21.096439] pi systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   21.105124] pi systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   21.178332] pi systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   21.187586] pi cloud-init[1102]: Cloud-init v. 26.2-0ubuntu1~26.04.2 running 'modules:config' at Mon, 27 Jul 2026 20:44:21 +0000. Up 20.96 seconds.
+[   21.188750] pi systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   21.200870] pi systemd[1]: Starting setvtrgb.service - Set console scheme...
+[   21.205578] pi systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   21.281117] pi systemd[1]: Finished setvtrgb.service - Set console scheme.
+[   21.287143] pi systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   21.293870] pi systemd[1]: Started getty@tty1.service - Getty on tty1.
+[   21.295692] pi systemd[1]: Reached target getty.target - Login Prompts.
+[   21.381226] pi sshd[1340]: Server listening on 0.0.0.0 port 22.
+[   21.381307] pi sshd[1340]: Server listening on :: port 22.
+[   21.381641] pi systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+[   21.495287] pi systemd[1]: Finished cloud-config.service - Cloud-init: Config Stage.
+[   21.699392] pi ModemManager[1308]: <msg> ModemManager (version 1.25.95) starting in system bus...
+[   21.722849] pi systemd-hostnamed[1269]: Hostname set to <pi> (static)
+[   21.768453] pi networkd-dispatcher[1159]: No valid path found for iwconfig
+[   21.769977] pi networkd-dispatcher[1159]: No valid path found for iw
+[   21.884169] pi systemd[1]: Started udisks2.service - Disk Manager.
+[   21.907070] pi networkd-dispatcher[1159]: ERROR:Unable to retrieve ESSID for wireless interface wlan0: no supported wireless tool installed
+[   21.942856] pi systemd[1]: Started networkd-dispatcher.service - Dispatcher daemon for systemd-networkd.
+[   22.174234] pi unattended-upgrade-shutdown[1296]: /usr/share/unattended-upgrades/unattended-upgrade-shutdown:250: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+[   22.174234] pi unattended-upgrade-shutdown[1296]:   GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig,
+[   22.465202] pi chronyd[1224]: Could not connect to [2620:2d:4002:1::3123]:4460 (4.ntp.ubuntu.com) : Network is unreachable
+[   22.612704] pi systemd[1]: Finished apport.service - automatic crash report generation.
+[   22.664114] pi rpi-eeprom-update[1162]: BOOTLOADER: up to date
+[   22.681489] pi rpi-eeprom-update[1162]:    CURRENT: Sun May 17 19:13:18 UTC 2026 (1779045198)
+[   22.691144] pi rpi-eeprom-update[1162]:     LATEST: Fri Jan  9 16:12:13 UTC 2026 (1767975133)
+[   22.691144] pi rpi-eeprom-update[1162]:    RELEASE: default (/usr/lib/firmware/raspberrypi/bootloader-2711/default)
+[   22.691144] pi rpi-eeprom-update[1162]:             Use raspi-config to change the release.
+[   22.691144] pi rpi-eeprom-update[1162]:   VL805_FW: Dedicated VL805 EEPROM
+[   22.701674] pi rpi-eeprom-update[1162]:      VL805: up to date
+[   22.701674] pi rpi-eeprom-update[1162]:    CURRENT: 000138c0
+[   22.701674] pi rpi-eeprom-update[1162]:     LATEST: 000138c0
+[   22.705283] pi systemd[1]: Finished rpi-eeprom-update.service - Check for Raspberry Pi EEPROM updates.
+[   22.709182] pi kernel: NET: Registered PF_QIPCRTR protocol family
+[   22.711702] pi systemd[1]: Started ModemManager.service - Modem Manager.
+[   22.760759] pi snapd[1167]: seclog.go:174: security logger enabled
+[   22.763911] pi systemd[1]: e2scrub_reap.service: Deactivated successfully.
+[   22.764835] pi systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[   22.918612] pi snapd[1167]: overlord.go:313: Acquiring state lock file
+[   22.918612] pi snapd[1167]: overlord.go:318: Acquired state lock file
+[   22.976730] pi snapd[1167]: daemon.go:277: started snapd/2.76.3 (series 16; classic) ubuntu/26.04 (arm64) linux/7.0.0-1024-raspi.
+[   23.010066] pi kernel: loop1: detected capacity change from 0 to 8
+[   23.029318] pi systemd[1]: tmp-syscheck\x2dmountpoint\x2d751169351.mount: Deactivated successfully.
+[   23.043739] pi snapd[1167]: daemon.go:371: adjusting startup timeout by 35s (pessimistic estimate of 30s plus 5s per snap)
+[   23.059411] pi snapd[1167]: backends.go:70: AppArmor status: apparmor is enabled and all features are available
+[   23.159155] pi snapd[1167]: backend.go:145: reloading profiles for snap-confine
+[   23.210438] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::2123]:4460 (1.ntp.ubuntu.com) : Network is unreachable
+[   23.532106] pi kernel: kauditd_printk_skb: 30 callbacks suppressed
+[   23.532417] pi kernel: audit: type=1400 audit(1785185064.138:186): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1431 comm="apparmor_parser"
+[   23.585617] pi snapd[1167]: standby.go:95: will consider standby after: 5s
+[   23.586153] pi systemd[1]: Started snapd.service - Snap Daemon.
+[   23.596130] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.12' (uid=0 pid=1167 comm="/usr/lib/snapd/snapd" label="unconfined")
+[   23.602225] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[   23.608688] pi systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+[   23.733090] pi systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[   23.734748] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.timedate1'
+[   23.776084] pi systemd[1]: Finished snapd.seeded.service - Wait until snapd is fully seeded.
+[   23.778384] pi systemd[1]: snapd.autoimport.service - Auto import assertions from block devices skipped, no trigger condition checks were met.
+[   23.779460] pi systemd[1]: Reached target multi-user.target - Multi-User System.
+[   23.780259] pi systemd[1]: Reached target graphical.target - Graphical Interface.
+[   23.784937] pi systemd[1]: Starting cloud-final.service - Cloud-init: Final Stage...
+[   23.968300] pi cloud-init[1102]: Cloud-init v. 26.2-0ubuntu1~26.04.2 running 'modules:final' at Mon, 27 Jul 2026 20:44:24 +0000. Up 23.87 seconds.
+[   24.051499] pi cloud-init[1102]: Cloud-init v. 26.2-0ubuntu1~26.04.2 finished at Mon, 27 Jul 2026 20:44:24 +0000. Datasource DataSourceNoCloud [seed=/dev/mmcblk0p1].  Up 24.04 seconds
+[   24.059897] pi systemd[1]: Finished cloud-final.service - Cloud-init: Final Stage.
+[   24.064758] pi systemd[1]: Reached target cloud-init.target - Cloud-init target.
+[   24.066270] pi systemd[1]: Startup finished in 1.387s (kernel) + 3.346s (initrd) + 19.332s (userspace) = 24.066s.
+[   24.200392] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[   24.381709] pi systemd[1]: cloud-init-main.service: Deactivated successfully.
+[   24.382121] pi systemd[1]: cloud-init-main.service: Unit process 1101 (sh) remains running after unit stopped.
+[   24.383135] pi systemd[1]: cloud-init-main.service: Consumed 3.566s CPU time over 17.668s wall clock time, 66.4M memory peak.
+[   24.411088] pi systemd[1]: dmesg.service: Deactivated successfully.
+[   24.615480] pi chronyd[1224]: TLS handshake with 185.125.190.123:4460 (2.ntp.ubuntu.com) failed : Error in the certificate verification. The certificate is NOT trusted. The certificate chain uses not yet valid certificate.
+[   26.835229] pi ModemManager[1308]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/scb-bus@fc000000/fd580000.ethernet': not supported by any plugin
+[   26.835318] pi ModemManager[1308]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc/fe300000.mmcnr/mmc_host/mmc1/mmc1:0001/mmc1:0001:1': not supported by any plugin
+[   27.641373] pi snapd[1167]: snapmgr.go:1675: performing periodic snap downloads cache cleanup
+[   27.642431] pi snapd[1167]: snapmgr.go:1685: cannot clean store downloads cache: open /var/lib/snapd/cache: no such file or directory
+[   27.642431] pi snapd[1167]: stateengine.go:161: state ensure error: Get "https://api.snapcraft.io/api/v1/snaps/sections": tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time 2026-07-28T03:44:28+07:00 is before 2026-09-24T00:00:00Z
+[   27.957614] pi snapd[1167]: autorepair.go:177: WARNING: the system booted with an old initrd without unlocked status reporting
+[   28.581385] pi chronyd[1224]: Selected source 91.189.91.112 (3.ntp.ubuntu.com)
+[    0.000000] pi chronyd[1224]: System clock wrong by 10915132.119650 seconds
+[   28.581557] pi systemd-resolved[524]: Clock change detected. Flushing caches.
+[   28.581510] pi chronyd[1224]: System clock was stepped by 10915132.119650 seconds
+[   28.611538] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[   28.581723] pi chronyd[1224]: System clock TAI offset set to 37 seconds
+[   28.616463] pi systemd[1]: Starting apt-daily.service - Daily apt download activities...
+[   28.622261] pi systemd[1]: Starting dpkg-db-backup.service - Daily dpkg database backup service...
+[   28.629409] pi systemd[1]: Starting e2scrub_all.service - Online ext4 Metadata Check for All Filesystems...
+[   28.640952] pi systemd[1]: Starting fstrim.service - Discard unused blocks on filesystems from /etc/fstab...
+[   28.647978] pi systemd[1]: Starting fwupd-refresh.service - Refresh fwupd metadata and update motd...
+[   28.656106] pi systemd[1]: Starting motd-news.service - Message of the Day...
+[   28.667934] pi systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+[   28.674473] pi systemd[1]: Starting sysstat-rotate.service - system activity accounting tool...
+[   28.680622] pi systemd[1]: Starting sysstat-summary.service - Generate a daily summary of process accounting...
+[   28.692697] pi systemd[1]: Starting update-notifier-motd.service - Check to see whether there is a new version of Ubuntu available...
+[   28.711058] pi systemd[1]: Starting logrotate.service - Rotate log files...
+[   28.721489] pi systemd[1]: Starting man-db.service - Daily man-db regeneration...
+[   28.733738] pi systemd[1]: Starting xfs_scrub_all.service - Online XFS Metadata Check for All Filesystems...
+[   28.747039] pi systemd[1]: e2scrub_all.service: Deactivated successfully.
+[   28.748503] pi systemd[1]: Finished e2scrub_all.service - Online ext4 Metadata Check for All Filesystems.
+[   28.853652] pi systemd[1]: sysstat-rotate.service: Deactivated successfully.
+[   28.854795] pi systemd[1]: Finished sysstat-rotate.service - system activity accounting tool.
+[   28.858827] pi systemd[1]: sysstat-collect.service: Deactivated successfully.
+[   28.859841] pi systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+[   28.981904] pi systemd[1]: update-notifier-motd.service: Deactivated successfully.
+[   28.982673] pi systemd[1]: Finished update-notifier-motd.service - Check to see whether there is a new version of Ubuntu available.
+[   29.076877] pi systemd[1]: sysstat-summary.service: Deactivated successfully.
+[   29.077820] pi systemd[1]: Finished sysstat-summary.service - Generate a daily summary of process accounting.
+[   29.320426] pi systemd[1]: logrotate.service: Deactivated successfully.
+[   29.321496] pi systemd[1]: Finished logrotate.service - Rotate log files.
+[   29.892723] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.14' (uid=985 pid=1475 comm="/usr/bin/fwupdmgr refresh" label="unconfined")
+[   29.916947] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[   29.921970] pi systemd[1]: Starting modprobe@sd_mod.service - Load Kernel Module sd_mod...
+[   29.958704] pi systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+[   29.960664] pi systemd[1]: Finished modprobe@sd_mod.service - Load Kernel Module sd_mod.
+[   29.988547] pi systemd[1]: Starting fwupd.service - Firmware update daemon...
+[   30.169137] pi systemd[1]: dpkg-db-backup.service: Deactivated successfully.
+[   30.170211] pi systemd[1]: Finished dpkg-db-backup.service - Daily dpkg database backup service.
+[   31.386871] pi fstrim[1474]: /boot/firmware: 286.6 MiB (300529664 bytes) trimmed on /dev/mmcblk0p1
+[   31.386871] pi fstrim[1474]: /: 10.3 GiB (11013218304 bytes) trimmed on /dev/mmcblk0p2
+[   31.390354] pi systemd[1]: fstrim.service: Deactivated successfully.
+[   31.391097] pi systemd[1]: Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+[   31.973615] pi 50-motd-news[1624]:  * Canonical Workshop gives developers fast, composable, reproducible, and
+[   31.973615] pi 50-motd-news[1624]:    secure developer environments that are perfect for agentic workflows.
+[   31.973615] pi 50-motd-news[1624]:    https://ubuntu.com/workshop
+[   32.004705] pi systemd[1]: motd-news.service: Deactivated successfully.
+[   32.006140] pi systemd[1]: Finished motd-news.service - Message of the Day.
+[   32.007544] pi systemd[1]: motd-news.service: Consumed 1.510s CPU time over 3.348s wall clock time, 32.3M memory peak.
+[   32.510067] pi fwupd[1591]: 04:43:25.238 FuMain               fwupd 2.1.1 ready for requests (locale C.UTF-8)
+[   32.514266] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.fwupd'
+[   32.514663] pi systemd[1]: Started fwupd.service - Firmware update daemon.
+[   32.550303] pi systemd[1]: fwupd-refresh.service: Deactivated successfully.
+[   32.551276] pi systemd[1]: Finished fwupd-refresh.service - Refresh fwupd metadata and update motd.
+[   32.884986] pi systemd[1]: man-db.service: Deactivated successfully.
+[   32.885793] pi systemd[1]: Finished man-db.service - Daily man-db regeneration.
+[   33.510458] pi systemd[1]: xfs_scrub_all.service: Deactivated successfully.
+[   33.511202] pi systemd[1]: Finished xfs_scrub_all.service - Online XFS Metadata Check for All Filesystems.
+[   40.447181] pi login[1332]: pam_unix(login:session): session opened for user drizkia(uid=1000) by drizkia(uid=0)
+[   40.478252] pi systemd-logind[1170]: New session '1' of user 'drizkia' with class 'user' and type 'tty'.
+[   40.482096] pi systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   40.485452] pi systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   40.522782] pi systemd-user-runtime-dir[1737]: Successfully configured disk quota for UID 1000 on /dev/shm to 1.4G
+[   40.529295] pi systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   40.534980] pi systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   40.567928] pi (systemd)[1739]: pam_unix(systemd-user:session): session opened for user drizkia(uid=1000) by drizkia(uid=0)
+[   40.571164] pi systemd-logind[1170]: New session '2' of user 'drizkia' with class 'manager' and type 'unspecified'.
+[   40.854356] pi systemd[1739]: Queued start job for default target default.target.
+[   40.864165] pi systemd[1739]: Created slice app.slice - User Application Slice.
+[   40.864287] pi systemd[1739]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+[   40.864362] pi systemd[1739]: Reached target paths.target - Paths.
+[   40.864549] pi systemd[1739]: Reached target timers.target - Timers.
+[   40.867337] pi systemd[1739]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   40.867727] pi systemd[1739]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[   40.867959] pi systemd[1739]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   40.868348] pi systemd[1739]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[   40.872310] pi systemd[1739]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[   40.876702] pi systemd[1739]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[   40.877458] pi systemd[1739]: Listening on keyboxd.socket - GnuPG public key management service.
+[   40.877914] pi systemd[1739]: Listening on pk-debconf-helper.socket - debconf communication socket.
+[   40.878319] pi systemd[1739]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+[   40.886302] pi systemd[1739]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[   40.892955] pi systemd[1739]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[   40.922472] pi systemd[1739]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   40.923349] pi systemd[1739]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[   40.933182] pi systemd[1739]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[   40.975500] pi systemd[1739]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[   40.976218] pi systemd[1739]: Reached target sockets.target - Sockets.
+[   40.976434] pi systemd[1739]: Reached target basic.target - Basic System.
+[   40.976651] pi systemd[1739]: Reached target default.target - Main User Target.
+[   40.976797] pi systemd[1739]: Startup finished in 389ms.
+[   40.977313] pi systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[   40.989377] pi systemd[1]: Started session-1.scope - Session 1 of User drizkia.
+[   40.994052] pi login[1332]: DIALUP AT ttyS0 BY drizkia
+[   42.700683] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[   51.758745] pi systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   58.311494] pi systemd[1]: systemd-timedated.service: Deactivated successfully.
+[   59.122064] pi systemd-networkd-wait-online[1518]: Timeout occurred while waiting for network connectivity.
+[   59.151091] pi apt-helper[1471]: E: Sub-process /lib/systemd/systemd-networkd-wait-online returned an error code (1)
+[   61.592267] pi wpa_supplicant[746]: wlan0: RSN: Group rekeying completed with 58:04:4f:3f:d8:15 [GTK=TKIP]
+[   62.508337] pi systemd[1]: apt-daily.service: Deactivated successfully.
+[   62.509169] pi systemd[1]: Finished apt-daily.service - Daily apt download activities.
+[   62.510032] pi systemd[1]: apt-daily.service: Consumed 2.170s CPU time over 33.892s wall clock time, 84.2M memory peak.
+[   62.515186] pi systemd[1]: Starting apt-daily-upgrade.service - Daily apt upgrade and clean activities...
+[   77.111182] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[   92.622140] pi systemd-networkd-wait-online[1883]: Timeout occurred while waiting for network connectivity.
+[   92.655332] pi apt-helper[1881]: E: Sub-process /lib/systemd/systemd-networkd-wait-online returned an error code (1)
+[   93.878138] pi systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+[   93.878944] pi systemd[1]: Finished apt-daily-upgrade.service - Daily apt upgrade and clean activities.
+[   93.879907] pi systemd[1]: apt-daily-upgrade.service: Consumed 1.278s CPU time over 31.363s wall clock time, 14.3M memory peak.
+[   94.072273] pi chronyd[1224]: Selected source 91.189.91.113 (4.ntp.ubuntu.com)
+[   95.705766] pi sshd-session[1342]: Accepted password for drizkia from 10.42.0.1 port 60600 ssh2
+[   95.710579] pi sshd-session[1342]: pam_unix(sshd:session): session opened for user drizkia(uid=1000) by drizkia(uid=0)
+[   95.719173] pi systemd-logind[1170]: New session '3' of user 'drizkia' with class 'user' and type 'tty'.
+[   95.728455] pi systemd[1]: Started session-3.scope - Session 3 of User drizkia.
+[  113.076916] pi sshd-session[1342]: syslogin_perform_logout: logout() returned an error
+[  113.078712] pi sshd-session[2006]: Received disconnect from 10.42.0.1 port 60600:11: disconnected by user
+[  113.079063] pi sshd-session[2006]: Disconnected from user drizkia 10.42.0.1 port 60600
+[  113.080612] pi sshd-session[1342]: pam_unix(sshd:session): session closed for user drizkia
+[  113.084385] pi systemd[1]: session-3.scope: Deactivated successfully.
+[  113.087910] pi systemd-logind[1170]: Session 3 logged out. Waiting for processes to exit.
+[  113.090790] pi systemd-logind[1170]: Removed session 3.
+[  144.164785] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[  145.547335] pi chronyd[1224]: Root distance of 185.125.190.122 (1.ntp.ubuntu.com) exceeds maxdistance of 3.000 seconds
+[  276.024739] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[  323.595719] pi systemd[1]: Starting update-notifier-download.service - Download data for packages that failed at package install time...
+[  324.028337] pi systemd[1]: update-notifier-download.service: Deactivated successfully.
+[  324.029165] pi systemd[1]: Finished update-notifier-download.service - Download data for packages that failed at package install time.
+[  328.276957] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.12' (uid=0 pid=1167 comm="/usr/lib/snapd/snapd" label="unconfined")
+[  328.284787] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[  328.291354] pi systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+[  328.415471] pi systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[  328.417200] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.timedate1'
+[  358.454694] pi systemd[1]: systemd-timedated.service: Deactivated successfully.
+[  383.622815] pi systemd[1739]: launchpadlib-cache-clean.service - Clean up old files in the Launchpadlib cache skipped, unmet condition check ConditionPathExists=/home/drizkia/.launchpadlib/api.launchpad.net/cache
+[  384.827194] pi sshd-session[2099]: Accepted password for drizkia from 10.42.0.1 port 44674 ssh2
+[  384.831630] pi sshd-session[2099]: pam_unix(sshd:session): session opened for user drizkia(uid=1000) by drizkia(uid=0)
+[  384.839192] pi systemd-logind[1170]: New session '4' of user 'drizkia' with class 'user' and type 'tty'.
+[  384.848657] pi systemd[1]: Started session-4.scope - Session 4 of User drizkia.
+[  385.746090] pi kernel: audit: type=1400 audit(1796100558.473:187): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  385.746385] pi kernel: audit: type=1400 audit(1796100558.473:188): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  385.746580] pi kernel: audit: type=1400 audit(1796100558.473:189): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  385.746667] pi kernel: audit: type=1400 audit(1796100558.473:190): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  385.746736] pi kernel: audit: type=1400 audit(1796100558.473:191): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  385.746805] pi kernel: audit: type=1400 audit(1796100558.473:192): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2120 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  443.630372] pi systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+[  443.697810] pi systemd[1]: sysstat-collect.service: Deactivated successfully.
+[  443.698686] pi systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+[  535.422678] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[  661.598800] pi wpa_supplicant[746]: wlan0: RSN: Group rekeying completed with 58:04:4f:3f:d8:15 [GTK=TKIP]
+[  869.842483] pi sudo[2520]: pam_unix(sudo:session): session opened for user root(uid=0) by drizkia(uid=1000)
+[  869.842857] pi sudo[2520]: drizkia : TTY=/dev/pts/0 ; PWD=/home/drizkia/baseline ; USER=root ; COMMAND=/usr/bin/dmesg
+[  869.857859] pi sudo[2520]: pam_unix(sudo:session): session closed for user root
+[  900.351319] pi systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+[  900.366142] pi sudo[2581]: pam_unix(sudo:session): session opened for user root(uid=0) by drizkia(uid=1000)
+[  900.366560] pi sudo[2581]: drizkia : TTY=/dev/pts/0 ; PWD=/home/drizkia/baseline ; USER=root ; COMMAND=/usr/bin/apt install network-manager
+[  900.424422] pi systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+[  900.425569] pi systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+[  909.539059] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  909.584599] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  909.587439] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  909.594576] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.220718] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.229468] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.232133] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.239345] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.286267] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.293467] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.308587] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.320634] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.324377] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.332756] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.335613] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  911.344672] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  911.646278] pi systemd[1]: Reload requested from client PID 2751 ('systemctl') (unit session-4.scope)...
+[  911.646325] pi systemd[1]: Reloading...
+[  912.018783] pi systemd[1]: /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+[  912.020247] pi systemd[1]: /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+[  912.374650] pi systemd[1]: Reloading finished in 726 ms.
+[  912.927923] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  912.936119] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  912.939338] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  912.947724] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  912.951643] pi dbus-daemon[1155]: Unknown username "dnsmasq" in message bus configuration file
+[  912.960669] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  913.187378] pi useradd[2842]: new user: name=dnsmasq, UID=999, GID=65534, home=/var/lib/misc, shell=/usr/sbin/nologin, from=/dev/pts/2
+[  913.885136] pi addgroup[2864]: The group `netdev' already exists as a system group.
+[  915.167736] pi systemd[1]: Reload requested from client PID 2882 ('systemctl') (unit session-4.scope)...
+[  915.167775] pi systemd[1]: Reloading...
+[  915.533304] pi systemd[1]: /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+[  915.534752] pi systemd[1]: /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+[  915.888398] pi systemd[1]: Reloading finished in 719 ms.
+[  916.067241] pi systemd[1]: Starting NetworkManager.service - Network Manager...
+[  916.134912] pi NetworkManager[2945]: <info>  [1796101088.8632] NetworkManager (version 1.54.3) is starting... (boot:afa68995-7662-41ff-b78e-9db5ab30cb5a)
+[  916.134970] pi NetworkManager[2945]: <info>  [1796101088.8633] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/{10-default-firewall-use-iptables.conf,10-globally-managed-devices.conf,no-mac-addr-change.conf}, /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf
+[  916.153868] pi NetworkManager[2945]: <info>  [1796101088.8822] manager[0xaaaadee96cf0]: monitoring kernel firmware directory '/lib/firmware'.
+[  916.153970] pi NetworkManager[2945]: <info>  [1796101088.8823] monitoring ifupdown state file '/run/network/ifstate'.
+[  916.155747] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.21' (uid=0 pid=2945 comm="/usr/sbin/NetworkManager --no-daemon" label="unconfined")
+[  916.159111] pi systemd[1]: tmp.mount - Temporary Directory /tmp skipped, unmet condition check ConditionMemory=>=7G
+[  916.166254] pi systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[  916.307761] pi systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[  916.308681] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.hostname1'
+[  916.313575] pi NetworkManager[2945]: <info>  [1796101089.0419] hostname: hostname: using hostnamed
+[  916.313621] pi NetworkManager[2945]: <info>  [1796101089.0420] hostname: static hostname changed from (none) to "pi"
+[  916.314652] pi NetworkManager[2945]: <info>  [1796101089.0430] dns-mgr: init: dns=systemd-resolved rc-manager=unmanaged (auto), plugin=systemd-resolved
+[  916.323606] pi NetworkManager[2945]: <info>  [1796101089.0520] rfkill1: found Wi-Fi radio killswitch (at /sys/devices/platform/soc/fe300000.mmcnr/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/ieee80211/phy0/rfkill1) (driver brcmfmac)
+[  916.324534] pi NetworkManager[2945]: <info>  [1796101089.0529] manager[0xaaaadee96cf0]: rfkill: Wi-Fi hardware radio set enabled
+[  916.324585] pi NetworkManager[2945]: <info>  [1796101089.0530] manager[0xaaaadee96cf0]: rfkill: WWAN hardware radio set enabled
+[  916.327046] pi NetworkManager[2945]: <info>  [1796101089.0553] Loaded device plugin: NMWifiFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-device-plugin-wifi.so)
+[  916.329530] pi NetworkManager[2945]: <info>  [1796101089.0579] Loaded device plugin: NMBluezManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-device-plugin-bluetooth.so)
+[  916.330364] pi NetworkManager[2945]: <info>  [1796101089.0587] Loaded device plugin: NMAtmManager (/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-device-plugin-adsl.so)
+[  916.338284] pi NetworkManager[2945]: <info>  [1796101089.0666] Loaded device plugin: NMTeamFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-device-plugin-team.so)
+[  916.339374] pi NetworkManager[2945]: <info>  [1796101089.0677] Loaded device plugin: NMWwanFactory (/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-device-plugin-wwan.so)
+[  916.340264] pi NetworkManager[2945]: <info>  [1796101089.0686] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[  916.340536] pi NetworkManager[2945]: <info>  [1796101089.0689] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[  916.340719] pi NetworkManager[2945]: <info>  [1796101089.0691] manager: Networking is enabled by state file
+[  916.341506] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.21' (uid=0 pid=2945 comm="/usr/sbin/NetworkManager --no-daemon" label="unconfined")
+[  916.341854] pi NetworkManager[2945]: <info>  [1796101089.0702] settings: Loaded settings plugin: ifupdown ("/usr/lib/aarch64-linux-gnu/NetworkManager/1.54.3/libnm-settings-plugin-ifupdown.so")
+[  916.341962] pi NetworkManager[2945]: <info>  [1796101089.0703] settings: Loaded settings plugin: keyfile (internal)
+[  916.342039] pi NetworkManager[2945]: <info>  [1796101089.0704] ifupdown: management mode: unmanaged
+[  916.342082] pi NetworkManager[2945]: <info>  [1796101089.0705] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+[  916.351314] pi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[  916.358421] pi NetworkManager[2945]: <info>  [1796101089.0868] dhcp: init: Using DHCP client 'internal'
+[  916.359170] pi NetworkManager[2945]: <info>  [1796101089.0875] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[  916.362857] pi NetworkManager[2945]: <info>  [1796101089.0912] manager: (eth0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[  916.368195] pi NetworkManager[2945]: <info>  [1796101089.0965] device (wlan0): driver supports Access Point (AP) mode
+[  916.369987] pi NetworkManager[2945]: <info>  [1796101089.0983] manager: (wlan0): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+[  916.372448] pi NetworkManager[2945]: <info>  [1796101089.1008] failed to open /run/network/ifstate
+[  916.373976] pi systemd[1]: Started NetworkManager.service - Network Manager.
+[  916.376365] pi NetworkManager[2945]: <info>  [1796101089.1047] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[  916.383498] pi NetworkManager[2945]: <info>  [1796101089.1118] modem-manager: oFono is not available
+[  916.383665] pi NetworkManager[2945]: <info>  [1796101089.1120] manager: startup complete
+[  916.391643] pi NetworkManager[2945]: <info>  [1796101089.1200] modem-manager: ModemManager available
+[  916.404558] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[  916.404990] pi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[  916.474591] pi NetworkManager[2945]: <info>  [1796101089.2029] ifupdown: interfaces file /etc/network/interfaces doesn't exist
+[  916.487442] pi NetworkManager[2945]: <info>  [1796101089.2158] audit: op="connections-reload" pid=2964 uid=0 result="success"
+[  920.774755] pi dbus-daemon[1155]: [system] Reloaded configuration
+[  922.467474] pi dbus-daemon[1155]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.27' (uid=0 pid=2990 comm="/usr/bin/gdbus call --system --dest org.freedeskto" label="unconfined")
+[  922.478750] pi systemd[1]: Starting packagekit.service - PackageKit Daemon...
+[  922.530937] pi PackageKit[2994]: daemon start
+[  922.684144] pi dbus-daemon[1155]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+[  922.684856] pi systemd[1]: Started packagekit.service - PackageKit Daemon.
+[  923.066056] pi kernel: audit: type=1400 audit(1796101095.791:193): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  923.066445] pi kernel: audit: type=1400 audit(1796101095.792:194): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  923.066540] pi kernel: audit: type=1400 audit(1796101095.792:195): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  923.066603] pi kernel: audit: type=1400 audit(1796101095.792:196): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  923.066661] pi kernel: audit: type=1400 audit(1796101095.792:197): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  923.066710] pi kernel: audit: type=1400 audit(1796101095.792:198): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3007 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  926.438152] pi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[  940.273405] pi sudo[2581]: pam_unix(sudo:session): session closed for user root
+[  946.344036] pi systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[ 1033.630630] pi systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+[ 1033.696083] pi systemd[1]: sysstat-collect.service: Deactivated successfully.
+[ 1033.696863] pi systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+[ 1049.469240] pi chronyd[1224]: Could not connect to [2620:2d:4000:1::3123]:4460 (2.ntp.ubuntu.com) : Network is unreachable
+[ 1064.738635] pi sudo[3319]: pam_unix(sudo:session): session opened for user root(uid=0) by drizkia(uid=1000)
+[ 1064.738996] pi sudo[3319]: drizkia : TTY=/dev/pts/0 ; PWD=/home/drizkia/baseline ; USER=root ; COMMAND=/usr/bin/journalctl -b -o short-monotonic

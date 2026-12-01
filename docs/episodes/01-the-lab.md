@@ -109,10 +109,11 @@ grep ^instance-id "$BOOT/meta-data"
 cat "$BOOT/cmdline.txt"
 ```
 
-**On the Pi, network check** (two commands, before the baseline):
+**On the Pi, network check** (before the baseline; `nmcli` calls `wlan0` unmanaged on this image —
+netplan drives systemd-networkd):
 
 ```bash
-nmcli device status
+networkctl status wlan0
 ping -c3 1.1.1.1
 ```
 
@@ -144,7 +145,9 @@ The phone already proved the AP works, so this is now a Pi-side problem. Cheapes
    scan results — a known source of slow or failed association on `brcmfmac`. It is removed from
    this card; check it again if you re-flash.
 3. **`optional: true` means the boot does not wait for the network.** "It booted" is not evidence
-   that WiFi worked — it is evidence that it didn't hang. Check `nmcli device status`.
+   that WiFi worked — it is evidence that it didn't hang. On this card the first boot had `wlan0`
+   **DOWN** even though cloud-init had written `/etc/netplan/50-cloud-init.yaml`; `sudo netplan apply`
+   brought it up. Check `networkctl status wlan0` — `nmcli` reports the interface as unmanaged.
 4. **Band and channel.** The AP must be on 2.4 GHz ch 1–13 under `regdomain=ID`. A Pi 4 can do
    5 GHz, but desk-distance range is worse and a DFS channel can take 60 s to associate — which
    looks exactly like a failure.

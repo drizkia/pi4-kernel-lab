@@ -1,0 +1,2 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   15G  3.0G   11G  23% /

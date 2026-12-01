@@ -6,6 +6,9 @@ work/
 *.log
 !docs/logs/*.log
 
+# raw serial captures: terminal noise, and possibly secrets from the console
+docs/logs/*.raw
+
 # debian packaging output
 *.deb
 *.ddeb

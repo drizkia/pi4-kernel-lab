@@ -1,0 +1,5 @@
+[    0.000000] Kernel command line: coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 numa_policy=interleave nvme.max_host_mem_size_mb=0 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=2 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=DC:A6:32:11:E6:35 vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyS0,115200 multipath=off dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 panic=10 rootwait fixrtc
+[    0.797726] printk: console [ttyS0] disabled
+[    0.797975] fe215040.serial: ttyS0 at MMIO 0xfe215040 (irq = 28, base_baud = 62500000) is a 16550
+[    0.798132] printk: console [ttyS0] enabled
+[    6.431372] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...

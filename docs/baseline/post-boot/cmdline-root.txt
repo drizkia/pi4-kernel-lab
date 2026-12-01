@@ -1,0 +1,1 @@
+ cfg80211.ieee80211_regdom=ID ds=nocloud;i=rpi-imager-1794989599999

@@ -1,0 +1,2 @@
+ls: cannot access '/dev/serial0': No such file or directory
+ls: cannot access '/dev/serial1': No such file or directory

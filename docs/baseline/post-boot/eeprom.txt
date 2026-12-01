@@ -1,0 +1,10 @@
+BOOTLOADER: up to date
+   CURRENT: Sun May 17 19:13:18 UTC 2026 (1779045198)
+    LATEST: Fri Jan  9 16:12:13 UTC 2026 (1767975133)
+   RELEASE: default (/usr/lib/firmware/raspberrypi/bootloader-2711/default)
+            Use raspi-config to change the release.
+
+  VL805_FW: Dedicated VL805 EEPROM
+     VL805: version unknown. Try sudo rpi-eeprom-update
+   CURRENT: 
+    LATEST: 000138c0

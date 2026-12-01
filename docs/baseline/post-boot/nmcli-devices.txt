@@ -1,0 +1,4 @@
+DEVICE  TYPE      STATE      CONNECTION 
+eth0    ethernet  unmanaged  --         
+lo      loopback  unmanaged  --         
+wlan0   wifi      unmanaged  --         
