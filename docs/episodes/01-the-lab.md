@@ -97,7 +97,11 @@ Key lines are beats, not final script. Write the real VO from the captured log a
 
 ## On-camera commands (exactly these, nothing more)
 
-**On the host, card mounted** (three commands, 20 s — this is the "did the seed take" proof):
+This is the **on-camera subset**. The full procedure — the upgrade, the artefact copy, the journal
+capture — lives in [`docs/00-baseline.md`](../00-baseline.md). Do not invent a third list.
+
+**On the host, card mounted** (three commands, 20 s — this is the "did the seed take" proof).
+`BOOT` is wherever the card's boot partition is mounted, e.g. `/mnt/sdboot`:
 
 ```bash
 cat "$BOOT/network-config"
