@@ -147,7 +147,8 @@ The phone already proved the AP works, so this is now a Pi-side problem. Cheapes
 3. **`optional: true` means the boot does not wait for the network.** "It booted" is not evidence
    that WiFi worked — it is evidence that it didn't hang. On this card the first boot had `wlan0`
    **DOWN** even though cloud-init had written `/etc/netplan/50-cloud-init.yaml`; `sudo netplan apply`
-   brought it up. Check `networkctl status wlan0` — `nmcli` reports the interface as unmanaged.
+   brought it up, and every reboot since autoconnects. Check `networkctl status wlan0` — `nmcli`
+   reports the interface as unmanaged.
 4. **Band and channel.** The AP must be on 2.4 GHz ch 1–13 under `regdomain=ID`. A Pi 4 can do
    5 GHz, but desk-distance range is worse and a DFS channel can take 60 s to associate — which
    looks exactly like a failure.

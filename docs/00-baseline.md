@@ -32,7 +32,8 @@ Recorded because the deviations are the interesting part:
 1. **The first boot came up with no network.** `wlan0` was `DOWN`. cloud-init had written
    `/etc/netplan/50-cloud-init.yaml`, but nothing applied it. `sudo netplan --debug apply` brought
    the interface up — and that debug output is what put the WiFi password into the serial log.
-   `optional: true` means nothing waits and nothing retries, so the failure is silent.
+   `optional: true` means nothing waits and nothing retries, so the failure is silent. Every reboot
+   since then autoconnects, so this was a first-boot race, not a steady-state defect.
 2. **The kernel upgrade was not ours.** `unattended-upgrades` held the apt lock and installed
    `7.0.0-1024` while we were still reading `apt-cache policy`; the manual `full-upgrade` queued
    behind it.
@@ -61,7 +62,7 @@ Recorded because the deviations are the interesting part:
 | Does `current/cmdline.txt` match `/proc/cmdline` | no — the firmware expands `serial0`→`ttyS0` and prepends ~15 arguments |
 | Root filesystem | SD, `/dev/mmcblk0p2`, 15 G (expanded from 4 G on first boot) |
 | RAM | 3.7 GiB usable (4 GB board) |
-| Idle temperature | not captured — `vcgencmd` needs `/dev/vcio`; read `/sys/class/thermal/thermal_zone0/temp` |
+| Idle temperature | 49.2 °C (`/sys/class/thermal/thermal_zone0/temp` = 49173); soft-throttle at 80 °C |
 
 ---
 
@@ -253,8 +254,7 @@ tar xzf /tmp/baseline.tgz -C docs/baseline/post-boot --strip-components=1
 
 ### 7. Fill the table
 
-Filled from `post-boot/` on 2026-12-01, except idle temperature: read
-`/sys/class/thermal/thermal_zone0/temp` and divide by 1000.
+Filled from `post-boot/` plus one follow-up reading on 2026-12-01.
 
 ---
 
@@ -358,9 +358,10 @@ shutdown of `7.0.0-1017`, boots it once, then shows
 - [ ] `Malformed early option 'numa'` on every boot: the firmware passes `numa=fake=2` and the kernel
       rejects it as an early option.
 - [ ] The Imager writes `ds=nocloud;i=…` into the **root** `cmdline.txt`, which `os_prefix=current/`
-      makes inert. Combined with `optional: true`, a first boot can come up with `wlan0` down and no
-      retry — a silent failure that costs the user an hour. Worth checking whether the Imager should
-      write `current/cmdline.txt` instead.
+      makes inert. Seen once on the first boot: `wlan0` down, no retry because of `optional: true`.
+      Later reboots autoconnect, so this is a first-boot race rather than a steady-state bug — a
+      fresh flash is needed to know whether it reproduces. If it does, the Imager should be writing
+      `current/cmdline.txt`.
 
 ## Next
 
