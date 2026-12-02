@@ -1,14 +1,15 @@
 # 00 — Baseline: the known-good state
 
-Captured **before** any kernel work. Episode 2 has to reproduce this exact state, and every later
-claim of "it broke" is measured against this file.
+Captured **before** any kernel work. The rebuild step (`docs/01-rebuild.md`, closing Episode 1)
+has to reproduce this exact state, and every later claim of "it broke" is measured against this
+file.
 
 Two captures, in this order:
 
 | # | Log | When | Why |
 |---|---|---|---|
 | 1 | `docs/logs/01-first-boot.log` | first boot, over serial, on camera | proves the board and the wire work |
-| 2 | `docs/logs/02-baseline.log` | boot **after** `apt full-upgrade` | this is the state episode 2 reproduces |
+| 2 | `docs/logs/02-baseline.log` | boot **after** `apt full-upgrade` | this is the state the rebuild reproduces |
 
 The image ships a kernel older than the archive. The baseline is the **post-upgrade** kernel, for
 three reasons:
@@ -337,13 +338,13 @@ shutdown of `7.0.0-1017`, boots it once, then shows
 
 - The board boots a stock, unmodified Ubuntu 26.04 kernel.
 - The serial console captures the whole boot, from the first byte.
-- We know the exact version and tree tag that episode 2 must reproduce.
+- We know the exact version (`7.0.0-1024-raspi`, `Ubuntu-raspi-7.0.0-1024.24`) that the container rebuild must reproduce.
 
 ## Answered
 
 - **Does `current/cmdline.txt` match `/proc/cmdline`?** No. The firmware expands `serial0`→`ttyS0`
-  and prepends ~15 arguments. The root `cmdline.txt` never reaches the kernel. (Episode 3.)
-- **`CONFIG_GDB_SCRIPTS`?** `y`. `lx-*` will work in episode 7.
+  and prepends ~15 arguments. The root `cmdline.txt` never reaches the kernel.
+- **`CONFIG_GDB_SCRIPTS`?** `y`. `lx-*` debugging scripts are available if needed during bug hunting.
 - **`CONFIG_IKCONFIG`?** Not set — no `/proc/config.gz`. Use `/boot/config-$(uname -r)`.
 - **Which DTB?** `raspberrypi,4-model-b` / `brcm,bcm2711` → `bcm2711-rpi-4-b.dtb`.
 - **Did the upgrade flip the A/B set?** Yes. `7.0.0-1017` → `7.0.0-1024` across two reboots, with a
@@ -365,5 +366,7 @@ shutdown of `7.0.0-1017`, boots it once, then shows
 
 ## Next
 
-Episode 2 reproduces this kernel from `linux-raspi` at tag `Ubuntu-raspi-<version>` and installs it
-over the stock one. The version string must match; only the build stamp should differ.
+Reproduce this kernel from `linux-raspi` at tag `Ubuntu-raspi-7.0.0-1024.24` (`docs/01-rebuild.md`,
+closing Episode 1) and install it over the stock one via `piboot-try`. The version string
+(`7.0.0-1024-raspi`) must match; only the build stamp should differ. Then move straight to bug
+hunting in Episode 2.

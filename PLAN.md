@@ -1,14 +1,12 @@
-# Pi 4 Kernel Lab — 12-week plan
+# Pi 4 Kernel Lab — 8-week pivot plan
 
-**North star:** produce **one patch submitted to the Ubuntu kernel team and carried through review** —
-merged if they take it, and the review thread either way. Everything else — the videos, the build
-scripts, the UART rig — exists to make that patch credible and to make you the obvious candidate.
+**North star:** produce **at least one real patch submitted to the Ubuntu kernel team (and upstream Linux if it is your own fix) and carried through public review** — merged if they take it, and the review thread either way. Everything else — the videos, the build container, the UART rig — exists to make that work verifiable and to make you the obvious junior kernel engineer candidate.
 
 - Host: ASUS M5406WA, Omarchy (Arch), Zen 5, 12C/24T
-- Target: Raspberry Pi 4B, Ubuntu 26.04 LTS "Resolute Raccoon", kernel **7.0.0-10xx-raspi**
-- Console: FT232H (default UART mode) on GPIO14/15
-- Signature project: **SRU backport into `linux-raspi` / `linux` for resolute**
-- Output: 8 episodes, 8 writeups, 1 repo, 1 Launchpad bug, 1 patch on the kernel-team list
+- Target: Raspberry Pi 4B (4 GB), Ubuntu 26.04.1 LTS "Resolute Raccoon", **`7.0.0-1024-raspi`** (`7.0.0-1024.24`)
+- Console: FT232H on GPIO14/15 (`ttyS0` mini-UART, 115200 8N1)
+- Signature project: **Real Pi 4 bug reproduction + upstream/SRU patch into `linux-raspi` (`resolute`)**
+- Output: 4 tight episodes (+ optional follow-up), 1 repo, 1+ Launchpad bug, 1+ patch on `kernel-team@lists.ubuntu.com` (and `lore.kernel.org` if authored)
 
 ---
 
@@ -18,174 +16,77 @@ Two tiers, because only one of them is under your control.
 
 **You control these — ship all of them or the portfolio is not finished:**
 
-- [ ] A Launchpad bug with a complete **SRU template** for a real, user-visible Pi 4 defect.
-- [ ] A patch **submitted to `kernel-team@lists.ubuntu.com`** in the exact stable-patch format.
+- [ ] Container cross-build reproduces stock `linux-raspi` (`7.0.0-1024.24` / current `master-next`) and boots on the Pi 4 via `piboot-try`.
+- [ ] A Launchpad bug with a complete **SRU template** for a real, reproducible Pi 4 defect.
+- [ ] A patch **submitted to `kernel-team@lists.ubuntu.com`** in Canonical's exact stable/SRU format (and submitted **upstream first** if it is a new fix).
 - [ ] Before/after evidence captured over UART: same reproducer, same board, `uname -a` in the log.
-- [ ] 8 published episodes + 8 written posts, each linking a commit, a log, and a diff.
-- [ ] `README.md` a hiring manager can skim in 90 seconds: the bug, the patch, the thread.
+- [ ] 4 published episodes + matching written notes (`docs/`), each linking a commit, a log, and a diff.
+- [ ] `README.md` a hiring manager can skim in 60–90 seconds: the bug, the patch, the mailing-list thread, and the best video.
 
 **The team controls these — aim for them, never promise them:**
 
-- [ ] One, then two `Acked-by` from Canonical engineers.
+- [ ] One, then two `Acked-by` from Canonical engineers (or upstream `Reviewed-by` / merge).
 - [ ] The patch landing in `master-next` (ships in the next upload).
 - [ ] Merged and present in a released `linux-raspi` update.
 
-A rejected patch with a public, technical review thread still satisfies every box in the first tier.
-That is the honest bar: **submitted and reviewed**, not **merged**.
+A rejected or revised patch with a public, technical review thread still satisfies every box in the first tier. That is the honest bar: **submitted and reviewed**, not **merged**.
 
-Stretch: a second patch (different subsystem), or the same fix carried to noble's HWE 7.0 kernel.
-
----
-
-## 1. Why this shape
-
-- "How to compile the Ubuntu kernel" is a solved, 200-video topic. It proves you can follow a wiki.
-- "I found a bug Canonical hadn't fixed, reproduced it on hardware, wrote the SRU justification,
-  survived review, and got it merged" is the job description. Nobody else's portfolio has it.
-- The backport is the _only_ deliverable that survives after the channel dies. Optimise for it.
-- AdSense is not a financial plan at this scale (see §11). The channel is a lead generator for the job.
-
-Rule for every episode: **the failure is the content.** Never stage one. Real dead ends, real
-misreads of a stack trace, real review comments. Engineers can smell a fake within 30 seconds.
+Stretch: a second patch in a different subsystem (or a mainline `KASAN`/`lockdep`/`kselftest` fix + SRU), or multi-series targeting (`[SRU][R/S]` or HWE).
 
 ---
 
-## 2. Lab
+## 1. Why this pivot
 
-### Bill of materials
+- **Invert the order:** The original 12-week plan spent 6 weeks on staged labs (`labs/01-null-deref`, `labs/02-hang`, `labs/03-kgdb`) and 8 long episodes before even picking a real bug. Video editing easily consumes 150–250 hours and risks stalling before a single patch is sent.
+- **Keep the hardware investment:** Baseline bring-up on the Pi 4 + FT232H is **already complete** (`docs/00-baseline.md`). Keep the physical Pi 4 + `linux-raspi` track, skip synthetic labs, and jump straight to reproducing the build and hunting real bugs.
+- **Hiring managers skim, they don't binge-watch:** They spend 60–90 seconds on `README.md`, open your Launchpad bug and mailing-list (`lore.kernel.org` / `kernel-team`) threads, and maybe watch 3–5 minutes of one video. Four focused, real-bug episodes beat eight tutorial episodes.
 
-| Item                                              | Notes                                                                          |
-| ------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Pi 4B (2/4/8 GB)                                  | 4 GB+ if you ever want the desktop image; server image is better here          |
-| Official 5V/3A USB-C PSU                          | do not power from the laptop or a hub                                          |
-| 2 × microSD (16 GB+)                              | one **stock, untouched** recovery card; one lab card                           |
-| FT232H breakout                                   | must expose 3.3V I/O; check for a VCCIO jumper and set it to 3.3V              |
-| 4 × dupont wires                                  | short, and label them                                                          |
-| USB HID relay (~$8) **or** optocoupler + resistor | across the Pi's **RUN** pads for scripted reset                                |
-| Case/fan                                          | the Pi will run for hours during builds; thermal throttling ruins timing tests |
-
-Optional but genuinely useful: USB SSD boot (faster `dpkg -i`, fewer SD card deaths).
-
-### Wiring (3.3V logic only — never RS-232 levels)
-
-| Pi 4 40-pin | Signal        | FT232H                    |
-| ----------- | ------------- | ------------------------- |
-| pin 6       | GND           | GND                       |
-| pin 8       | GPIO14 / TXD  | RXD                       |
-| pin 10      | GPIO15 / RXD  | TXD                       |
-| —           | 3V3 reference | VCCIO (3.3V), **not** VCC |
-
-Cross TX↔RX. Common ground is mandatory. 115200 8N1, no flow control.
-
-### Reset, not power-cycle
-
-Wire the relay across the **RUN** pads (active-low reset). Power-cycling a Pi 4 through a hub is
-unreliable; RUN is instant and leaves the SD card alone. This is what makes the automated loop work.
-
-### FT232H gotcha
-
-The FT232H defaults to **asynchronous UART mode**, with or without an EEPROM, so it should appear
-as `/dev/ttyUSB0` immediately. If it doesn't: `dmesg | tail`, `lsusb` (expect `0403:6014`), and if the
-breakout's EEPROM was programmed for MPSSE/FIFO, reprogram it with FT_PROG. Note that one FT232H
-channel cannot do UART **and** MPSSE GPIO at the same time — if you later want JTAG plus console,
-that's an FT2232H (channel A = UART, channel B = MPSSE).
-
-### OS choice: server image
-
-`ubuntu-26.04-preinstalled-server-arm64+raspi.img.xz`.
-
-For kernel work the image is just a harness around the kernel — and the kernel is the _same_
-`linux-image-raspi` package either way. So pick the harness with the least between you and the kernel:
-
-- **Loop time.** Server reaches a login prompt in ~10 s; GNOME on a Pi 4 takes 30 s+ before you can
-  even see a prompt. Your inner loop is reset → capture → grep, so this compounds across a bisect.
-- **Log signal.** No gdm, no gnome-shell, no trackers, no snapd churn. The oops is not buried in 400
-  lines of userspace noise, which also makes it readable on camera.
-- **No plymouth, no DRM confounders.** `splash` and the graphical VT can swallow or garble serial
-  output, and a desktop hang makes you ask "did my kernel hang, or did the compositor?" You want that
-  question to have exactly one answer.
-- **Headless first boot.** The server image runs cloud-init, which is a feature here: pre-seed
-  `user-data`/`network-config` on the FAT boot partition and the Pi comes up with your user, SSH key,
-  and no monitor or keyboard ever attached. The desktop image wants an interactive setup wizard.
-- **SRU test case.** "Flash server image, `dpkg -i`, run `verify.sh`" is five reproducible lines a
-  reviewer can follow on their own Pi. "Boot to GNOME and click around" is not.
-- **SD wear and thermal.** Less writes, less idle CPU, no compositor keeping the SoC warm — fewer
-  dead cards and less throttling noise in timing-sensitive tests.
-
-Switch to desktop only for an episode that is _about_ vc4/DRM or a desktop-session bug. Since the
-kernel package is identical, that is an `apt install ubuntu-desktop` away, not a reflash.
-
-Check the boot EEPROM date first — 26.04 on a Pi 4 needs **≥ 2022-11-25**:
-
-```bash
-rpi-eeprom-update
-```
-
-#### 26.04 LTS, not 26.10
-
-Use **26.04 "Resolute Raccoon"** (kernel 7.0.0-10xx-raspi), not 26.10 "Stonking Stingray" (7.3).
-
-- **SRU is an LTS activity.** 26.10 is days old, lives 9 months (EOL July 2027), and has a sliver of
-  the user base. A fix there affects almost nobody; the same fix on 26.04 affects Pi 4 users for five
-  years. Reviewer priority follows users.
-- **Candidate supply.** 7.3 already contains most of what you would backport. The unfixed bugs live in
-  the older base. Hunting in a three-releases-newer tree means hunting in a mostly-clean tree.
-- **Settled base.** 26.04 has had six months of updates; the Pi image is boring. 26.10 is a week old —
-  you would spend the first fortnight debugging the distro, and distro papercuts are noise in a
-  kernel portfolio.
-- **Artifact longevity.** A README pointing at 26.10 rots in July 2027. 26.04 is supported to 2031, so
-  the LP bug, the tree, and the reproduction steps stay valid for the whole job hunt.
-- **Certification.** Canonical certifies LTS only. Pi 4B is certified on 26.04; 26.10 has a raspi
-  flavour but will never be certified. If the story is "Ubuntu on Pi 4", use the release Canonical
-  stands behind on that board.
-- **Vocabulary.** LTS lifecycle, HWE at 26.04.2, ESM — that is the team's native language.
-
-Counterpoint, for honesty: 26.10 is the newest kernel and the team is uploading there right now, so it
-is the shorter path if the goal were "get something into the current devel series fast." It is the
-worse _portfolio_ base and the worse _SRU_ story.
-
-Stretch goal after the first merge: carry the same fix to stonking as `[SRU][R/S]`. Multi-series SRU
-targeting is exactly what the team does, and it is a better flex than starting on 26.10.
+Rule for every episode: **no staged failures.** Real boot surprises, real `KASAN`/`lockdep`/serial traces, real review comments.
 
 ---
 
-## 3. Host setup (Omarchy / Arch)
+## 2. Lab & current baseline (DONE)
 
-Two environments, deliberately separated. The host gets only what touches hardware, git, and
-inspection. Everything the kernel build needs lives in the container.
+Baseline capture completed on `2026-12-01` and documented in [`docs/00-baseline.md`](docs/00-baseline.md).
 
-### 3.1 Host packages — small on purpose
+### Hardware & wiring (3.3V logic only — never RS-232 levels)
+
+| Pi 4 40-pin | Signal | FT232H |
+|---|---|---|
+| pin 6 | GND | GND |
+| pin 8 | GPIO14 / TXD | RXD |
+| pin 10 | GPIO15 / RXD | TXD |
+| — | 3V3 reference | VCCIO (3.3V), **not** VCC |
+
+- **Board:** Raspberry Pi 4B, 4 GB (3.7 GiB usable), Boot EEPROM `2026-05-17`
+- **PSU & storage:** Official 5V/3A USB-C PSU, 2 × microSD (stock recovery card + lab card)
+- **OS:** `ubuntu-26.04-preinstalled-server-arm64+raspi.img.xz` (server image: ~24 s serial login, no desktop noise, cloud-init headless seed)
+- **Running kernel:** `7.0.0-1024-raspi` (`7.0.0-1024.24`), upgraded from `7.0.0-1017` via `piboot-try` (`tryboot_a_b=1`)
+- **Console:** `ttyS0` (mini-UART; Bluetooth keeps `ttyAMA0` unless `dtoverlay=disable-bt` is added)
+- **Config highlights:** `CONFIG_GDB_SCRIPTS=y`, `CONFIG_IKCONFIG` is not set (use `/boot/config-$(uname -r)`)
+
+### Boot safety & reset
+
+- Ubuntu 26.04 on Pi 4 uses **`piboot-try` A/B boot sets** (`current/` and `old/` under `/boot/firmware`). Upgrading or testing a kernel keeps the previous working set in `old/`, and `sudo piboot-try --restore-old` (or restoring `current/` from the host) recovers a bad kernel.
+- Add a USB relay across the **RUN** pads only if you end up running an automated `git bisect`. Do not spend a week building CI hardware before you have a bug to bisect.
+
+---
+
+## 3. Host & build setup (Omarchy / Arch)
+
+The host handles hardware, git, serial capture, and inspection. Kernel compilation and Debian packaging run inside an Ubuntu 26.04 container so toolchain versions never drift from Canonical's buildds.
+
+### 3.1 Host packages
 
 ```bash
 sudo pacman -S --needed git podman picocom python-pyserial gdb ccache dpkg dtc
-sudo usermod -aG uucp "$USER"                                                # /dev/ttyUSB0
-sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 "$USER" # rootless podman
+sudo usermod -aG uucp "$USER"
+sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 "$USER"
 ```
 
-Log out and back in. If rootless podman still complains, run `podman system migrate`.
+Keep `debhelper`, `fakeroot`, and `aarch64-linux-gnu-gcc` **off** the Arch host — all of those live in the container. Also configure `git send-email` on the host early and test it by emailing a patch to yourself.
 
-That is the entire host list.
-
-- `gdb` — Arch builds it with `--enable-targets=all`, so the stock binary already speaks aarch64.
-  There is no `gdb-multiarch` package on Arch (that split is Debian/Ubuntu's). Verify with
-  `gdb --configuration | grep enable-targets`. `aarch64-linux-gnu-gdb` exists in `extra` (17.2) but is
-  a cross _userspace_ debugger: older than stock gdb and redundant for kernel work.
-- `dpkg` on the host is for `dpkg-deb -c` and `dpkg -x` on built packages. Never `dpkg -i` into
-  Arch's `/` — that is the one genuinely unsafe thing.
-- `dtc` is for `dtc -I dtb -O dts` when a device-tree question comes up.
-- `ccache` on the host is only for `ccache -s` inspection; the cache itself is mounted into the container.
-
-**Deliberately not installed on the host:** `debhelper`, `fakeroot`, `aarch64-linux-gnu-gcc`,
-`bc`, `flex`, `bison`, `libelf`, `pahole`, `cpio`, `zstd`, `kmod`, `rsync`. They are AUR packages or
-version-drifting duplicates, and every one of them is a way for the build to fail for reasons that are
-not your patch.
-
-What the container cannot do, and therefore stays on the host: UART capture, relay reset, SD flashing,
-`gdb` talking to `/dev/ttyUSB0`, and `bootlab`.
-
-### 3.2 Build container
-
-`containers/ubuntu-kernel.Dockerfile`:
+### 3.2 Build container (`containers/ubuntu-kernel.Dockerfile`)
 
 ```dockerfile
 FROM ubuntu:26.04
@@ -197,525 +98,165 @@ RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.s
  && rm -rf /var/lib/apt/lists/*
 ```
 
-```bash
-podman build -t ubuntu-kernel-2604 containers/
-```
+### 3.3 Source tree (`work/resolute`)
 
-`scripts/build.sh`:
+`work/resolute` is cloned from `https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux-raspi/+git/resolute` (`master-next`).
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-TREE="${1:-$PWD/work/linux-raspi}"
-podman run --rm -it \
-  -v "$TREE:/src" \
-  -v "$HOME/.cache/ccache-kernel:/ccache" \
-  -w /src ubuntu-kernel-2604 \
-  bash -lc '
-    export $(dpkg-architecture -aarm64)
-    export CROSS_COMPILE=aarch64-linux-gnu-
-    export PATH=/usr/lib/ccache:$PATH
-    export CCACHE_DIR=/ccache
-    export MAKEFLAGS="-j$(nproc)"
-    export LANG=C
-    fakeroot debian/rules clean
-    debian/rules build
-    fakeroot debian/rules binary
-  '
-```
+Note: `work/resolute` started at tag `Ubuntu-raspi-7.0.0-1023.23`, while the Pi upgraded to **`7.0.0-1024.24`**. Fetch/update `master-next` (or fetch tag `Ubuntu-raspi-7.0.0-1024.24`) before Episode 1's rebuild so the built `.deb` matches the baseline `uname -r`. Note that `work/resolute` is currently a shallow/grafted clone — unshallow (`git fetch --unshallow`) when you need full commit history or `git bisect`.
 
-The `.deb`s land in the parent directory. Expect 25–50 min cold, 5–10 min warm with ccache. Once it
-works, pin the image digest in a comment so "it builds" stays true in six months.
+### 3.4 Fast inner loop vs clean SRU build
 
-If packaging aborts on ABI or module checks because you are not reproducing Canonical's exact build:
-
-```bash
-skipabi=true skipmodule=true fakeroot debian/rules binary
-```
-
-### Source tree
-
-```bash
-cd ~/Data/pi4-kernel-lab/work
-git clone -b master-next \
-  https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux-raspi/+git/resolute
-```
-
-The raspi packaging lives in `debian.raspi/` (config in `debian.raspi/config/annotations`,
-changelog in `debian.raspi/changelog`, ABI in `debian.raspi/abi/`). The generic tree is
-`lp:~ubuntu-kernel/ubuntu/+source/linux/+git/resolute`, branch `master-next`.
-
-Full clones are multi-GB. `--depth=1` is fine for building; unshallow when you need provenance.
-
-**Do not target `linux-unstable`.** Target **resolute** (stable, real users) — that is what SRU means.
+- **Iteration:** build only the `raspi` flavour with `ccache` and `skipabi=true skipmodule=true`.
+- **Debug kernel (for bug hunting):** build a second flavour/config with `CONFIG_KASAN=y` and `CONFIG_PROVE_LOCKING=y` (`lockdep`) to actively surface bugs on the Pi 4.
+- **Final SRU verification:** run one **clean, unskipped** `debian/rules binary` build on current `master-next` before submitting.
 
 ---
 
 ## 4. Repo layout
 
-```
-~/Data/pi4-kernel-lab/          # the repo
+```text
+~/Data/pi4-kernel-lab/
 ├── PLAN.md                    # this document, the plan of record
-├── README.md                  # 90-second pitch + episode table + patch links
+├── README.md                  # 60-second pitch + episode table + bug/patch links
 ├── docs/
-│   ├── 00-baseline.md         # uname, dpkg, config, EEPROM, cmdline
-│   ├── 01-build.md
-│   ├── 02-boot-chain.md       # diagram + evidence
-│   ├── 03-uart.md
-│   ├── 04-crash.md
-│   ├── 05-hang.md
-│   ├── 06-kgdb.md
-│   ├── 07-backport.md         # the signature writeup
-│   ├── episodes/              # shot lists + scripts, one per episode
-│   └── logs/                  # the 3–4 boot logs kept as evidence
-├── bootlab/                   # the harness (see §5)
+│   ├── 00-baseline.md         # DONE: known-good 7.0.0-1024-raspi baseline
+│   ├── 01-rebuild.md          # Ep 1: container build, A/B install, ABI proof
+│   ├── 02-bug-hunt.md         # Ep 2: hunting + reproducing a real Pi 4 defect
+│   ├── 03-sru-patch.md        # Ep 3: fix, LP bug, SRU template, before/after UART
+│   ├── 04-review.md           # Ep 4: mailing-list review thread (v1 -> v2)
+│   ├── baseline/              # captured pre-boot and post-boot artefacts
+│   ├── episodes/              # lean shot lists / beats
+│   └── logs/                  # sanitized boot & evidence logs (tracked)
+├── bootlab/                   # minimal serial capture / bisect helper (build only if needed)
 ├── containers/                # ubuntu-kernel.Dockerfile
 ├── scripts/
-│   ├── build.sh               # container + cross build + ccache
-│   ├── install.sh             # dpkg -i + flash-kernel + reboot
-│   ├── console.sh             # tio wrapper, timestamped logs
-│   └── verify.sh              # before/after reproducer, writes a report
-├── labs/
-│   ├── 01-null-deref/
-│   ├── 02-hang/
-│   └── 03-kgdb/
-├── patches/                   # the actual SRU series, as .patch files
-├── assets/                    # wiring + series diagrams, thumbnails
-├── work/                      # git-ignored: linux-raspi tree, .debs, ~20 GB
-└── .github/workflows/ci.yml   # checkpatch + dt_binding_check + one-module build
+│   ├── preflight.sh           # DONE: host/serial/disk checks
+│   ├── sanitize-log.py        # DONE: ANSI strip + secret redaction
+│   ├── build.sh               # container cross-build + ccache
+│   ├── install.sh             # scp .debs + dpkg -i + piboot-try reboot
+│   └── verify.sh              # before/after reproducer, writes PASS/FAIL report
+├── patches/                   # candidate notes + final SRU .patch series
+├── assets/                    # wiring & boot diagrams, thumbnails
+└── work/                      # git-ignored: kernel tree + .debs (~20+ GB)
 ```
 
-`work/` holds the kernel tree and every build artefact. It is git-ignored because the tree carries
-its own git history and the builds are large — never commit it, never `git add -A` from the root
-without checking.
+Keep `bootlab/` minimal. Do not build a custom CI daemon or relay driver unless a `git bisect` requires unattended reboots.
 
-Every `docs/NN-*.md` follows the same shape: **symptom → hypothesis → instrument → finding → fix →
-what I'd do differently.** That last heading is the one interviewers quote back at you.
+Every `docs/0N-*.md` follows: **symptom → hypothesis → instrument → finding → fix → what I'd do differently.**
 
 ---
 
-## 5. `bootlab` — build this once, use it in every episode
+## 5. Season 1 — 4 tight episodes (+ optional Ep 5)
 
-The harness is the differentiator. It is also literally what kernel CI teams do.
+Publish only around real milestones. **Never let filming delay bug hunting or patch submission.**
 
-```
-bootlab/
-├── bootlab.py     # reset → capture → wait for regex → verdict → save log
-├── relay.py       # USB HID relay (or uhubctl / Shelly) driver
-└── config.toml    # port, baud, reset method, timeout, success/fail patterns
-```
+| # | Title | Target length | The moment that sells it | Deliverable |
+|---|---|---|---|---|
+| 1 | The lab & reproducing Ubuntu's Pi 4 kernel | 10–12 min | Real first-boot surprises (`7.0.0-1017` → `1024` `tryboot`) + your rebuilt `7.0.0-1024-raspi` booting over UART | `docs/00-baseline.md`, `docs/01-rebuild.md`, `scripts/build.sh` |
+| 2 | Hunting a real Pi 4 kernel bug over one wire | 10–12 min | Real `dmesg`/`KASAN`/`lockdep` or `initcall`/driver failure on `7.0.0-1024-raspi` decoded to source lines | `docs/02-bug-hunt.md`, LP bug |
+| 3 | Patching Ubuntu's kernel (and sending it for review) | 12–15 min | Side-by-side before/after UART logs + `git send-email` to `kernel-team@lists.ubuntu.com` (and upstream) | `docs/03-sru-patch.md`, `patches/`, `scripts/verify.sh` |
+| 4 | What kernel maintainers said about my patch (`v1 → v2`) | 8–10 min | Real public review comments from Canonical / upstream maintainers and your `v2` fix | `docs/04-review.md` |
+| 5 *(stretch)* | Landing a second fix in a different subsystem | 8–10 min | Second merged/reviewed patch proving #1 wasn't luck | Second LP bug / `lore.kernel.org` link |
 
-Behaviour:
-
-```bash
-bootlab run --since HEAD                 # reset, capture, PASS if "login:" appears
-bootlab run --expect "BUG: KASAN"        # negative test: PASS if the splat appears
-bootlab bisect <good> <bad> --test ./scripts/verify.sh
-```
-
-Implementation sketch (~150 lines):
-
-1. Open `/dev/ttyUSB0` with `pyserial` at 115200, discard stale bytes.
-2. Pulse the relay on RUN for 200 ms.
-3. Read until `--expect`/success regex, a failure regex, or timeout (default 120 s).
-4. Write `logs/<utc>-<sha>.log`, print a one-line verdict, exit 0/1.
-
-Then `install.sh` = `scp` the `.deb`s, `dpkg -i`, `flash-kernel`, `reboot`, and `bootlab run`.
-One command, one verdict. Every later episode gets faster because of this.
+Notes on Ep 1:
+- You already captured the baseline (`docs/00-baseline.md`, `01-first-boot.log`, `02-baseline.log`), including three genuine deviations (`netplan` first-boot race, `unattended-upgrades` lock race, and `piboot-try` taking two reboots).
+- Folding the `7.0.0-1024.24` kernel rebuild into Ep 1 turns it from a generic setup vlog into a complete technical artifact: *"stock `7.0.0-1024-raspi` baseline → my own `7.0.0-1024-raspi` build booting identically over UART."*
 
 ---
 
-## 6. Season 1 — 8 episodes
+## 6. Signature project — hunting, fixing, and submitting
 
-Cadence: two evenings to build + film, one to edit, publish every 10–14 days. 12–18 min each.
-Always cold-open on the failure, then the plan, then the work, then the lesson.
+### 6.1 Bug-hunting priorities (start immediately after Ep 1 build boots)
 
-| #   | Title                                           | Length | The moment that sells it                            |
-| --- | ----------------------------------------------- | ------ | --------------------------------------------------- |
-| 1   | The lab: a Pi 4, a UART cable, and a plan       | 8–10   | `uname -a` and "this is the kernel I have to beat"  |
-| 2   | Reproducing Canonical's build byte-for-byte     | 15     | your ABI string in `uname -a` on the Pi             |
-| 3   | What actually boots: EEPROM → firmware → kernel | 12     | `readelf` proving the firmware can't load `vmlinuz` |
-| 4   | Seeing the first line of boot                   | 12     | serial log from the very first byte                 |
-| 5   | Reading an arm64 oops without guessing          | 15     | PC/LR decoded to a source line                      |
-| 6   | Debugging a boot that prints nothing            | 15     | `initcall_debug` narrowing 3000 calls to 1          |
-| 7   | A live kernel: ftrace and kgdb over one wire    | 18     | breakpoint hit, backtrace on the laptop             |
-| 8   | Getting a patch into Ubuntu (2 parts)           | 20–25  | a Canonical engineer reviewing your patch in public  |
+Order of preference — optimize for **real impact** and **high acceptance odds**:
 
-### Episode detail
+1. **Open Launchpad bugs against `linux-raspi`** (`bugs.launchpad.net/ubuntu/+source/linux-raspi`):
+   - A user-reported Pi 4 bug that reproduces on your board and lacks an Ubuntu patch is the cleanest SRU story: the impact is already real and documented.
+2. **Active instrumentation on your Pi 4 (`KASAN` + `lockdep` + `kselftest`):**
+   - Boot `linux-raspi` with `CONFIG_KASAN=y` and `CONFIG_PROVE_LOCKING=y`. Run `tools/testing/selftests` plus Wi-Fi (`brcmfmac`), USB (`dwc2`), display (`vc4`/`v3d`), ethernet (`genet`), and thermal/SD stress.
+   - Any real warning, use-after-free, out-of-bounds read, or lock inversion on `7.0.0-1024-raspi` can become an **upstream fix + Ubuntu SRU**.
+3. **Leads already visible in `docs/00-baseline.md`:**
+   - `brcmfmac` (`brcmf_cfg80211_reg_notifier: Firmware rejected country setting` / `brcmf_set_channel … reason -52` under `regdomain=ID`).
+   - `Malformed early option 'numa'` (`numa=fake=2` passed by Pi firmware on every boot).
+   - Imager writing `ds=nocloud;i=…` into inert root `cmdline.txt` while `os_prefix=current/` is active (check whether this affects `cloud-init`/first-boot `wlan0` on fresh flash — note this may be an Imager/flash-kernel/cloud-init bug rather than kernel, so verify scope before investing).
+4. **Mainline / `raspberrypi/linux` fixes missing from `work/resolute`:**
+   - Diff `v7.0..mainline` or `raspberrypi/linux` (`rpi-7.0.y`) against `work/resolute` in `drivers/mmc/host`, `drivers/usb/dwc2`, `drivers/gpu/drm/vc4`, `drivers/net/ethernet/broadcom`, `drivers/net/wireless/broadcom/brcm80211`, and `arch/arm64/boot/dts/broadcom/bcm2711*`.
+   - **Avoid** random cherry-picks already queued in `stable-queue` unless tied to an active Launchpad bug — Canonical syncs upstream `-stable` in batches and may decline standalone cherry-picks for already-queued stable commits.
 
-**Ep 1 — The lab.** Hardware pan, wiring, the recovery SD card, baseline capture:
-`uname -a`, `cat /proc/cmdline`, `cat /proc/device-tree/model`, `dpkg -l 'linux-*' | grep ^ii`,
-`rpi-eeprom-update`, `ls /boot/firmware`. State the goal out loud: one merged patch by week 12.
-Deliverable: `docs/00-baseline.md`.
+### 6.2 Upstream-first rule for self-authored fixes
 
-**Ep 2 — Reproduce the build.** Clone `linux-raspi` `master-next`, container, cross toolchain,
-`debian/rules build` + `binary`, install, boot, prove the ABI. Cover the three failure modes
-everyone hits: ABI check, module version mismatch, initramfs missing your modules.
-Deliverable: `scripts/build.sh`, first boot log.
+- **Do not** submit a brand-new `UBUNTU: SAUCE:` fix unless it is strictly Ubuntu-specific packaging/config. Canonical avoids new `SAUCE` patches because of rebase debt.
+- If you write your own fix:
+  1. Run `scripts/checkpatch.pl` and `scripts/get_maintainer.pl`.
+  2. Send it **upstream first** to the Linux subsystem list (`lore.kernel.org`) with `git send-email`.
+  3. Reference the upstream submission (or accepted commit) in your Launchpad SRU bug and `[SRU][R][PATCH]` email.
 
-**Ep 3 — Boot chain.** EEPROM → firmware → `config.txt` → bootloader → kernel + initramfs + DTB.
-Show `file`/`readelf -h` on `vmlinuz` (it's a compressed PE/EFI-stub image — the Pi firmware can't
-execute it directly), then show _your_ image's actual path to the kernel. This is under-documented
-and verifying it on camera is real value. Deliverable: `docs/02-boot-chain.md` + diagram.
+### 6.3 Launchpad bug + SRU format
 
-**Ep 4 — UART.** Wiring table, 3.3V warning, `enable_uart=1`, `dtoverlay=disable-bt`,
-`console=ttyAMA0` vs `ttyS0`, `earlycon`, and why Bluetooth steals the PL011. Verify with
-`/proc/device-tree/aliases/serial0` rather than trusting a blog. Deliverable: `scripts/console.sh`.
+File the Launchpad bug targeted at `linux-raspi` (`resolute`) using the current SRU template (`== Impact ==`, `== Fix ==`, `== Test Case ==`, `== Regression Potential ==`, `== Other Info ==`).
 
-**Ep 5 — Crash.** Deliberate NULL deref in a small module you load, oops over serial, then:
-`scripts/decode_stacktrace.sh`, `gdb vmlinux`, `addr2line`, KASAN as the "make the
-invisible visible" follow-up. Explain the arm64 register dump honestly, including what you don't know.
-Deliverable: `labs/01-null-deref/`.
+Commit formatting rules:
+- **Upstream cherry-pick:** keep upstream subject verbatim, add `BugLink: https://bugs.launchpad.net/bugs/2XXXXXX`, upstream body, `(cherry picked from commit <40-hex-sha>)`, and your `Signed-off-by:`.
+- **Adjusted backport:** use `(backported from commit <sha>)` + `[yourname: explanation]` above `Signed-off-by:`.
+- **Email subject:** `git format-patch --cover-letter --subject-prefix='SRU][R][PATCH' -1` → `[SRU][R][PATCH] ...` sent to `kernel-team@lists.ubuntu.com`.
 
-**Ep 6 — Hang.** Break the initramfs (drop a module) or ship a bad DT change. Then `initcall_debug`,
-`ignore_loglevel`, `keep_bootcon`, `no_console_suspend`, and serial SysRq if your config has it.
-Deliverable: `labs/02-hang/`.
+### 6.4 Review etiquette
 
-**Ep 7 — ftrace + kgdb.** `trace-cmd`, `function_graph`, kprobe events, then
-`kgdboc=ttyAMA0,115200 kgdbwait`, `gdb vmlinux`, `target remote /dev/ttyUSB0`,
-breakpoints, `lx-dmesg`, `lx-ps`. Explain the console/kgdb contention on one port and how to sequence it.
-Deliverable: `labs/03-kgdb/`.
-
-**Ep 8 — The backport.** Two parts: (A) hunting the bug, filing the LP bug, writing the SRU
-template; (B) the patch, the build, before/after over UART, `git send-email`, then the review thread.
-If review is still open at publish time, publish anyway and do a follow-up episode.
-
-**Ep 9 (optional) — What review taught me.** 8 min, after the acks land. Highest-credibility episode
-you will make, because it's the one where a Canonical engineer talked to you in public.
+- Reply inline (no top-posting) within 24–48 hours.
+- Address the technical point directly and send `v2` with a changelog below `---`.
+- Use `#ubuntu-kernel` on Libera.Chat for quick sanity checks before filing if unsure about series targeting or SRU eligibility.
 
 ---
 
-## 7. Signature project — the Ubuntu backport
+## 7. 8-week execution checklist
 
-### 7.1 What "backport" means here
+**Week 0 — Hardware & baseline (DONE)**
 
-Not "I compiled a kernel with my patch." It means: an upstream fix that Ubuntu does **not** have yet,
-carried into the Ubuntu tree in Canonical's exact format, justified with an SRU bug, verified on real
-hardware, and offered to the team that owns the tree in the form they can accept.
+- [x] Pi 4B + PSU + 2 microSDs + FT232H wired and verified (`scripts/preflight.sh`)
+- [x] Stock recovery card set aside; server image flashed (`2026-12-01`)
+- [x] First boot + post-upgrade baseline (`7.0.0-1024-raspi`) captured over UART (`docs/logs/01-first-boot.log`, `docs/logs/02-baseline.log`)
+- [x] `docs/00-baseline.md` and `docs/baseline/post-boot/` committed
 
-Target: **`linux-raspi`, resolute (26.04), kernel 7.0.0-10xx-raspi.**
-If the bug also affects generic arm64, target `linux` instead — more visible, same process.
+**Week 1 — Reproducible build loop (Ep 1 completion)**
 
-**How likely is a merge, honestly?** For a newcomer submitting one small, correctly formatted
-cherry-pick of an upstream fix that reproduces on the target hardware: roughly even odds. The variance
-is not in kernel knowledge, it is in the bug you pick, whether the tree already carries the fix, and
-reviewer availability. Budget two or three review iterations and 2–8 weeks of latency.
+- [ ] Fetch/update `work/resolute` to `Ubuntu-raspi-7.0.0-1024.24` (current `master-next`)
+- [ ] Write `containers/ubuntu-kernel.Dockerfile`, `scripts/build.sh`, and `scripts/install.sh`
+- [ ] Cross-compile unmodified `linux-raspi`, install `.deb`s via `piboot-try`, boot over UART, verify `uname -a` matches `7.0.0-1024-raspi` with your build stamp
+- [ ] Write `docs/01-rebuild.md` and film/edit **Episode 1**
 
-The failure modes are mundane, not humiliating: the bug doesn't reproduce on your board; the fix is
-already queued in `master-next`; the reviewer wants the series split; the patch needs to go upstream
-first; you hit a freeze window. None of these mean you were wrong to try.
+**Weeks 2–3 — Bug hunting & reproduction**
 
-This is why the deliverable is **submitted and reviewed**, not merged (§0). A thread where a
-Canonical engineer argues with you about locking is a better artifact than a silent merge — and it is
-the part you can guarantee by doing the work.
+- [ ] Configure and test `git send-email` + Launchpad account + `kernel-team@lists.ubuntu.com` subscription
+- [ ] Build a `CONFIG_KASAN=y` + `CONFIG_PROVE_LOCKING=y` debug kernel and run `kselftest` + driver stress on Pi 4
+- [ ] Audit open `linux-raspi` Launchpad bugs + `docs/00-baseline.md` leads + upstream `v7.0..mainline` diff (`patches/candidates.md`)
+- [ ] Lock onto 1 real, reproducible Pi 4 defect and capture failing UART/`dmesg` log (`docs/02-bug-hunt.md`)
+- [ ] Publish **Episode 2**
 
-### 7.2 Hunting the patch (start in week 2, not week 6)
+**Weeks 4–5 — Fix, verify, and submit**
 
-Hunting grounds, in order of ease:
+- [ ] Write/cherry-pick the fix; if authored, submit upstream first (`scripts/get_maintainer.pl` + `git send-email`)
+- [ ] Rebase on current `master-next`, run one **clean, unskipped** `debian/rules binary` build
+- [ ] Write `scripts/verify.sh` and capture identical before/after UART logs on the Pi 4
+- [ ] File Launchpad bug with full SRU template; save final series in `patches/`
+- [ ] Submit `[SRU][R][PATCH]` to `kernel-team@lists.ubuntu.com` and link it in the LP bug
+- [ ] Write `docs/03-sru-patch.md` and publish **Episode 3**
 
-1. **stable-queue** — `https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git`,
-   look in `queue-7.0/` for fixes not yet in the Ubuntu tree.
-2. **Mainline since the Ubuntu base** — `git log --oneline v7.0..v7.1 -- drivers/mmc/host
-drivers/usb/dwc2 drivers/gpu/drm/vc4 drivers/net/ethernet/broadcom drivers/thermal`.
-3. **Launchpad** — open bugs against `linux-raspi`: `https://bugs.launchpad.net/ubuntu/+source/linux-raspi`.
-   A bug with a known upstream fix and no Ubuntu patch is the jackpot: the SRU justification is already written.
-4. **Ubuntu CVE tracker** — `git clone https://git.launchpad.net/ubuntu-cve-tracker`, find a
-   `linux-raspi` entry still "needed". Highest value, highest scrutiny.
-5. **Raspberry Pi downstream** — diff `raspberrypi/linux` `rpi-7.0.y` against mainline for Pi-specific
-   fixes Ubuntu lacks. Good source of `UBUNTU: SAUCE:` candidates.
-6. **Your own episodes 5–7** — the bug you trip over while debugging is a legitimate candidate and
-   makes the best story.
+**Weeks 6–7 — Code review loop**
 
-Subsystems worth watching on a Pi 4: `dwc2` (USB), `sdhci`/`bcm2835` (SD), `vc4`/`v3d` (display),
-`genet` (ethernet), `brcmfmac` (WiFi), `bcm2835-thermal`, and
-`arch/arm64/boot/dts/broadcom/bcm2711*`. (These are hunting grounds, not a claim a bug exists.)
+- [ ] Answer all maintainer feedback in-thread; ship `v2` if requested
+- [ ] Write `docs/04-review.md` quoting the real technical review
+- [ ] Publish **Episode 4**
 
-**Score candidates before committing:**
+**Week 8 — Stretch & portfolio packaging**
 
-| Criterion                                                   | Weight                        |
-| ----------------------------------------------------------- | ----------------------------- |
-| Reproducible on your exact Pi 4 + 26.04                     | must-have                     |
-| Small: 1–3 commits, one subsystem                           | must-have                     |
-| Real defect: crash, hang, wrong behaviour, data loss        | must-have                     |
-| Upstream commit exists with `Fixes:` / `Cc: stable`         | strong plus                   |
-| Already in the Ubuntu tree?                                 | disqualify (`git log --grep`) |
-| Reviewer risk (touches core locking, ABI, or a huge series) | disqualify                    |
-
-Avoid: pure style, `checkpatch` cosmetics, "enable this config" as your _signature_ (fine as a
-warm-up, weak as a headline), and anything you cannot test.
-
-### 7.3 File the Launchpad bug first
-
-Every patch needs a dedicated LP bug targeted at the series and kernel. Copy the **current** SRU
-template from a recently accepted kernel bug — the fields drift. Kernel SRU bugs look like:
-
-```
-== Impact ==
-Ubuntu 26.04 on Raspberry Pi 4: <user-visible symptom>. Present since <version>.
-Upstream fixed this in <commit> ("<subject>"), which is not in 7.0.0-10xx-raspi.
-
-== Fix ==
-Cherry-pick <sha> from <tree/branch>. <one sentence on what it changes>.
-
-== Test Case ==
-1. Flash ubuntu-26.04-preinstalled-server-arm64+raspi.
-2. Install 7.0.0-10xx-raspi (unpatched): run <reproducer> → <observed>.
-3. Install patched kernel: run <reproducer> → <expected>.
-4. Attach UART log + dmesg for both runs.
-
-== Regression Potential ==
-<blast radius: which devices/configs use this code path, why the risk is low>
-
-== Other Info ==
-Patch on the list: <link>
-```
-
-Rules that get patches rejected: a BugLink in long form, a missing `Signed-off-by`, no provenance
-line, or a bug that isn't targeted at the series.
-
-### 7.4 The patch itself
-
-Commit subject = **upstream's subject**, unchanged, for a cherry-pick. `UBUNTU: SAUCE:` is only for
-code that is not in mainline. The `[SRU][R]` prefix belongs on the **email** subject, not the commit.
-
-```text
-mmc: bcm2835: <upstream subject verbatim>
-
-BugLink: https://bugs.launchpad.net/bugs/2XXXXXX
-
-<upstream commit message body, verbatim>
-
-(cherry picked from commit <40-hex-sha>)
-Signed-off-by: Your Name <you@example.com>
-```
-
-If it needed adjustment:
-
-```text
-(backported from commit <sha>)
-[yourname: dropped the hunk touching <file>, not present in 7.0]
-Signed-off-by: Your Name <you@example.com>
-```
-
-If it's your own non-upstream fix:
-
-```text
-UBUNTU: SAUCE: <subsystem>: <what you fixed>
-
-BugLink: https://bugs.launchpad.net/bugs/2XXXXXX
-...
-Signed-off-by: Your Name <you@example.com>
-```
-
-CVE fixes put `CVE-YYYY-NNNNN` on its own line immediately before your sign-off.
-
-### 7.5 Build and ABI
-
-- Rebase on current `master-next` before building; the tree moves.
-- Build **only** the raspi flavour to save time; full `binary` is fine for the final verification run.
-- `skipabi=true skipmodule=true` for iteration. Do one **clean, unskipped** build before submitting —
-  reviewers will ask.
-- Keep the ABI suffix visible: `uname -a` must show `-raspi` and your build stamp. If the ABI bump is
-  wrong the .debs won't install over the stock ones.
-- Record the exact tree SHA in the bug. Reviewers reproduce from it.
-
-### 7.6 Verification (this is the actual product)
-
-SRU lives or dies on the test case. Build `scripts/verify.sh` that:
-
-1. Asserts `uname -r` is the kernel under test (refuse to run otherwise).
-2. Runs the reproducer, captures output + `dmesg` + UART log.
-3. Prints `PASS`/`FAIL` with the exact command used.
-
-Then produce a **before/after pair** with identical steps, identical board, both logs attached to the
-bug. This is also your best B-roll: two logs side by side, one broken, one clean.
-
-For a crash fix, include the oops text before and its absence after. For a hang, include the UART log
-showing the last line before the hang and the successful boot after.
-
-### 7.7 Submit
-
-```bash
-# cover letter + patch, correct prefix
-git format-patch --cover-letter --subject-prefix='SRU][R][PATCH' -1
-# edit 0000-cover-letter.patch: add BugLink + SRU justification
-git send-email --suppress-cc=all --to=kernel-team@lists.ubuntu.com 000*.patch
-```
-
-The `]` trick: git wraps `--subject-prefix` in `[...]`, so `SRU][R][PATCH` renders as
-`[SRU][R][PATCH]`. Verify with `git log --oneline -1` and `head -5 0001-*.patch` before sending.
-
-Review etiquette that actually matters:
-
-- Reply in-thread, below the quoted comment. No top-posting.
-- Answer the technical question, not the tone. "You're right, `dev_err_probe()` is correct here — v2."
-- Send v2 with a changelog under the `---` line: `v1 → v2: dropped the second hunk, added Fixes:`.
-- Ask for a pre-review on `#ubuntu-kernel` (Libera) **before** filing, if you're unsure. A 5-minute
-  sanity check from a team member saves a week.
-- Two `Acked-by` = merged. If it stalls for >2 weeks, reply once, politely, with the test evidence.
-
-### 7.8 If it's rejected
-
-Publish it anyway — "my patch was rejected, here's what I got wrong" is stronger content than a
-rubber-stamped merge, and it proves you can take review. Then pick a smaller candidate and go again.
-Rejection reasons are usually scope, not competence: split the series, drop the unrelated hunk, or
-target the right tree.
-
-### 7.9 After the merge
-
-- Add the commit link to `README.md` and the resume.
-- Ask the reviewer (privately, brief) whether they'd be open to a referral or an informal chat about
-  kernel roles. That is the actual point of the whole exercise.
-- Second patch: different subsystem, or carry the same fix to noble's HWE 7.0 kernel (`[SRU][R/N]`),
-  or to stonking (`[SRU][R/S]`) to demonstrate multi-series targeting.
+- [ ] *(Stretch)* Hunt/submit a second patch in another subsystem (or port SRU to another series)
+- [ ] Finalize `README.md` (60-second hiring-manager skim: LP bug, list/LKML links, before/after evidence, 4 episodes)
+- [ ] Update resume bullets with exact commit SHAs, LP bug numbers, and list URLs; apply / reach out
 
 ---
 
-## 8. 12-week checklist
+## 8. Portfolio packaging & CI
 
-**Week 0 — kit**
-
-- [ ] Pi 4 + PSU + 2 SD cards + FT232H + relay in hand
-- [ ] Server image flashed, `rpi-eeprom-update` ≥ 2022-11-25
-- [ ] Wired, console working, `tio /dev/ttyUSB0` shows boot
-- [ ] Recovery card labelled and put away
-
-**Week 1 — harness + stock rebuild**
-
-- [ ] Container builds `linux-raspi` `master-next` unmodified
-- [ ] `.deb`s install, `uname -a` shows your build stamp
-- [ ] `bootlab run` returns PASS from a scripted reset
-- [ ] `docs/00-baseline.md` committed
-
-**Week 2 — boot chain + start hunting**
-
-- [ ] `docs/02-boot-chain.md` with the verified path firmware→kernel
-- [ ] Episode 1 + 2 filmed
-- [ ] 10 candidate patches scored in `patches/candidates.md`
-
-**Week 3 — UART + crash**
-
-- [ ] `docs/03-uart.md`, wiring diagram, `console.sh`
-- [ ] `labs/01-null-deref` reproduces and is decoded to a source line
-- [ ] Episodes 3 + 4 published
-
-**Week 4 — hang**
-
-- [ ] `labs/02-hang` reproduces; `initcall_debug` identifies the culprit
-- [ ] Episode 5 published
-
-**Week 5 — live kernel**
-
-- [ ] kgdb breakpoint + backtrace working over the one UART
-- [ ] Episode 6 published
-
-**Week 6 — commit to the patch**
-
-- [ ] One candidate chosen, reproducible before/after on stock kernel
-- [ ] LP bug filed with SRU template
-- [ ] Episode 7 published
-
-**Week 7 — patch + verify**
-
-- [ ] Patch rebased on current `master-next`, clean unskipped build
-- [ ] `verify.sh` produces a before/after pair with logs
-- [ ] `patches/` holds the final series
-
-**Week 8 — submit**
-
-- [ ] Cover letter + patch sent to `kernel-team@lists.ubuntu.com`
-- [ ] Bug updated with the list link
-- [ ] Episode 8 part A published
-
-**Weeks 9–11 — review loop**
-
-- [ ] Every review comment answered in-thread within 48 h
-- [ ] v2 sent with changelog
-- [ ] Episode 8 part B published
-- [ ] `docs/07-backport.md` written with the real thread quoted
-
-**Week 12 — package it**
-
-- [ ] README 90-second pitch + merged/submitted status
-- [ ] Resume bullets written
-- [ ] Application sent (or referral conversation had)
-- [ ] Optional episode 9: "what review taught me"
-
-If you fall behind, cut episodes 6 and 9. Never cut the verification or the bug report.
-
----
-
-## 9. Portfolio packaging
-
-**README first screen:**
-
-```
-# pi4-kernel-lab
-Ubuntu 26.04 kernel work on a Raspberry Pi 4: cross-built, UART-debugged,
-one SRU patch submitted to the Ubuntu kernel team.
-[merged commit] [Launchpad bug] [patch on the list] [8 episodes] [8 writeups]
-```
-
-**CI (cheap and honest):** GitHub Actions can't build a full kernel in 6 hours on 4 cores. Do this
-instead: `scripts/checkpatch.pl` on `patches/`, `make dt_binding_check` on any DT change, and a
-one-module cross build with ccache. Badge it "patch checks", not "kernel build".
-
-**Writeups:** one post per episode, 800–1500 words, with the stack trace and the diff inline. Hiring
-managers skim text; almost none will watch 20 minutes.
-
-**Resume bullets (fill in real numbers):**
-
-- Backported upstream fix `<sha>` into Ubuntu 26.04 `linux-raspi`; authored SRU justification and
-  hardware verification; merged after kernel-team review.
-- Built a reproducible cross-compile + serial-console test rig (arm64, FT232H, scripted reset) that
-  turns a kernel build into a pass/fail in one command.
-- Debugged arm64 boot failures and oopses on Raspberry Pi 4 using earlycon, initcall_debug, ftrace,
-  kgdb, and post-mortem stack decoding.
-
-**Application:** reference the LP bug and the list thread by URL, not "I have a YouTube channel".
-Ask for feedback if rejected; the loop is C, debugging depth, packaging, and a "hardest bug" story
-you will already have rehearsed on camera.
-
----
-
-## 10. Risks and gotchas
-
-| Risk                                   | Mitigation                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Full build eats a day                  | ccache + raspi-only flavour + `skipabi` for iteration                                                         |
-| Tree moves under you                   | rebase on `master-next` right before building; record the SHA in the bug                                      |
-| `.debs` won't install over stock (ABI) | match the ABI suffix; check `dpkg -l` before and after                                                        |
-| Pi doesn't boot after install          | mount the FAT `system-boot` partition from the laptop, restore `vmlinuz`/initramfs; stock SD card as fallback |
-| FT232H not enumerated                  | check EEPROM mode, FT_PROG to UART, `0403:6014` in `lsusb`                                                    |
-| Console silent on `ttyAMA0`            | Bluetooth owns PL011; add `dtoverlay=disable-bt`, or use `ttyS0`                                              |
-| Patch rejected on scope                | split it; publish the review anyway                                                                           |
-| No good candidate found by week 6      | fall back to a bug you found in episodes 5–7 and write the `UBUNTU: SAUCE:` fix yourself                      |
-| Burnout                                | 2 evenings/week hard cap; the patch matters more than the upload schedule                                     |
-| Trademark                              | don't publish `.debs` labelled Ubuntu; publish scripts and patches                                            |
-
----
-
-## 11. Money, briefly
-
-AdSense on kernel content is roughly $2–8 RPM: 20k views/month ≈ $50–150. That is not a financial
-plan at junior scale, and optimising for views will make the content worse.
-
-Real revenue paths, in order: the job (the point), freelance kernel/embedded work inbound from the
-channel, hardware sponsorship (Pi HATs, debug probes, SBC vendors), and a paid deep-dive course only
-after ~10k subs. Monetise the credibility, not the views.
-
----
-
-## 12. Decisions baked into this plan
-
-1. **Server image**, not desktop — cleaner serial logs, faster iteration.
-2. **`linux-raspi` on resolute**, not `linux-unstable` — SRU on a stable series is the real job.
-3. **One patch, done end-to-end**, not three half-finished ones.
-4. **Relay on RUN** for reset, not USB power switching.
-5. **Container build** for packaging fidelity, cross toolchain inside it.
-
-Open questions:
-
-- English or Indonesian voiceover? (English widens the hiring audience; do both if you can afford the edit.)
-- Do you already have the FT232H breakout, or should the plan assume a CH340 fallback for week 0?
-- Want the `bootlab` + `scripts/` scaffolded as working code next, or the episode 1–2 scripts first?
+- **CI (`.github/workflows/ci.yml`):** Run `checkpatch.pl` on `patches/`, `dt_binding_check` if touching DT, and `python3 -m py_compile` / `shellcheck` on `scripts/`. Do not try to run a 40-minute kernel build on GitHub Actions.
+- **Trademark:** Never distribute Ubuntu-branded `.deb` binaries from this repo; publish only scripts, configs, logs, writeups, and `.patch` files.
+- **README first screen:** Put the Launchpad bug link, upstream `lore.kernel.org` / Ubuntu `kernel-team` list link, and a 3-bullet technical summary above the fold.
