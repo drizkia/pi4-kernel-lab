@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1117"/>
+      <stop offset="100%" stop-color="#171b26"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e95420"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1920" height="6" fill="url(#accent)"/>
+
+  <!-- Header -->
+  <text x="120" y="160" font-family="DejaVu Sans Mono, monospace" font-size="28" fill="#e95420" letter-spacing="4">NEXT  •  EPISODE 02</text>
+  <text x="120" y="250" font-family="DejaVu Sans, sans-serif" font-size="72" font-weight="bold" fill="#f3f4f6">Hunting a Real Pi 4 Kernel Bug</text>
+  <text x="120" y="316" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#9ca3af">The build loop works. Now we turn on the detectors.</text>
+
+  <!-- Left panel: Leads from dmesg -->
+  <rect x="120" y="400" width="810" height="420" rx="18" fill="#161b26" stroke="#374151" stroke-width="2"/>
+  <text x="165" y="468" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#f59e0b">ALREADY IN DMESG (BOOT 01)</text>
+  <line x1="165" y1="490" x2="885" y2="490" stroke="#2d3748" stroke-width="2"/>
+
+  <text x="165" y="555" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f3f4f6">• brcmfmac</text>
+  <text x="188" y="595" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#9ca3af">Firmware rejected country setting</text>
+  <text x="188" y="628" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#9ca3af">brcmf_set_channel ... reason -52</text>
+
+  <text x="165" y="705" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f3f4f6">• numa boot arg</text>
+  <text x="188" y="745" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#9ca3af">Malformed early option 'numa'</text>
+  <text x="188" y="778" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#9ca3af">(firmware passes numa=fake=2)</text>
+
+  <!-- Right panel: Next moves -->
+  <rect x="990" y="400" width="810" height="420" rx="18" fill="#161b26" stroke="#e95420" stroke-width="2"/>
+  <text x="1035" y="468" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#e95420">EPISODE 02 PLAN</text>
+  <line x1="1035" y1="490" x2="1755" y2="490" stroke="#2d3748" stroke-width="2"/>
+
+  <text x="1035" y="560" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#f3f4f6">1. Switch work/resolute → master-next</text>
+  <text x="1035" y="630" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#f3f4f6">2. Build with KASAN + lockdep enabled</text>
+  <text x="1035" y="700" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#f3f4f6">3. Triage open linux-raspi Launchpad bugs</text>
+  <text x="1035" y="770" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#f3f4f6">4. Reproduce one real defect over UART</text>
+
+  <!-- Footer -->
+  <text x="120" y="950" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#d1d5db">Logs, baseline, Dockerfile &amp; scripts in the repo linked below.</text>
+  <text x="120" y="998" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#6b7280">pi4-kernel-lab  •  Ubuntu 26.04 LTS  •  Raspberry Pi 4B</text>
+</svg>

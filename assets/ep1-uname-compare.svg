@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1117"/>
+      <stop offset="100%" stop-color="#171b26"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e95420"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1920" height="6" fill="url(#accent)"/>
+
+  <!-- Header -->
+  <text x="120" y="150" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#e95420" letter-spacing="4">EPISODE 01  •  VERIFICATION</text>
+  <text x="120" y="232" font-family="DejaVu Sans, sans-serif" font-size="64" font-weight="bold" fill="#f3f4f6">Same Release. Same ABI. My Own Build.</text>
+
+  <!-- Stock Box -->
+  <rect x="120" y="330" width="1680" height="240" rx="18" fill="#161b26" stroke="#374151" stroke-width="2"/>
+  <rect x="160" y="368" width="230" height="40" rx="20" fill="#374151"/>
+  <text x="275" y="395" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="bold" fill="#e5e7eb">STOCK BASELINE</text>
+  <text x="420" y="396" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#9ca3af">buildd@bos03-arm64-104  •  docs/logs/02-baseline.log</text>
+
+  <text x="160" y="485" font-family="DejaVu Sans Mono, monospace" font-size="33" fill="#e5e7eb">Linux pi 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC</text>
+  <text x="160" y="535" font-family="DejaVu Sans Mono, monospace" font-size="33" fill="#9ca3af">Tue Nov 10 17:46:38 UTC 2026 aarch64 GNU/Linux</text>
+
+  <!-- Rebuilt Box -->
+  <rect x="120" y="630" width="1680" height="240" rx="18" fill="#1b2433" stroke="#22c55e" stroke-width="3"/>
+  <rect x="160" y="668" width="230" height="40" rx="20" fill="#16a34a"/>
+  <text x="275" y="695" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="bold" fill="#ffffff">MY REBUILD</text>
+  <text x="420" y="696" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#86efac">ubuntu-kernel-2604 container  •  docs/logs/03-rebuild-boot.log</text>
+
+  <text x="160" y="785" font-family="DejaVu Sans Mono, monospace" font-size="33" fill="#ffffff">Linux pi 7.0.0-1024-raspi #24 SMP PREEMPT_DYNAMIC</text>
+  <text x="160" y="835" font-family="DejaVu Sans Mono, monospace" font-size="33" fill="#86efac">Wed Dec 16 13:47:00 UTC 2026 aarch64 GNU/Linux</text>
+
+  <!-- Footer -->
+  <text x="120" y="965" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#9ca3af">✓  Release: 7.0.0-1024-raspi     ✓  Package: 7.0.0-1024.24 (arm64)     ✓  piboot-try A/B: current/ (rebuild) &amp; old/ (stock)</text>
+</svg>
